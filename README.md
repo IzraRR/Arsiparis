@@ -1,4 +1,4 @@
-# 📁 Arsiparis - Sistem Manajemen Arsip Elektronik
+# 📁 Arsiparis - Sistem Manajemen Arsip & Persuratan Elektronik
 
 <div align="center">
 
@@ -6,9 +6,9 @@
 ![PHP](https://img.shields.io/badge/PHP-8.1+-777BB4?style=for-the-badge&logo=php&logoColor=white)
 ![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
 
-**Sistem manajemen arsip elektronik berbasis web untuk mengelola surat masuk, surat keluar, disposisi, dan arsip dokumen secara digital.**
+**Sistem manajemen arsip dan persuratan elektronik berbasis web untuk mengelola surat masuk, surat keluar berverifikasi berjenjang, disposisi, arsip digital (JRA), dan penyusutan arsip.**
 
-[Fitur](#-fitur) • [Instalasi](#-instalasi) • [Penggunaan](#-penggunaan) • [Teknologi](#-teknologi)
+[Fitur](#-fitur) • [Instalasi](#-instalasi) • [Penggunaan](#-penggunaan) • [Teknologi](#-teknologi) • [Dokumentasi Lengkap](DOCUMENTATION.md)
 
 </div>
 
@@ -16,14 +16,14 @@
 
 ## 📋 Tentang Arsiparis
 
-**Arsiparis** adalah aplikasi web berbasis Laravel yang dirancang untuk membantu organisasi dalam mengelola arsip elektronik secara efisien dan terstruktur. Sistem ini menyediakan solusi lengkap untuk manajemen surat masuk, surat keluar, disposisi, dan arsip dokumen dengan fitur keamanan berbasis role (Admin, Pimpinan, Staff).
+**Arsiparis** adalah aplikasi web berbasis **Laravel 10** yang dirancang untuk membantu instansi/organisasi dalam mengelola persuratan dan arsip elektronik secara aman, terstruktur, dan selaras dengan prinsip kearsipan (**ANRI/SRIKANDI**). Sistem ini menyediakan manajemen surat masuk, surat keluar dengan verifikasi berjenjang, disposisi, klasifikasi arsip & JRA, penyusutan arsip beserta Berita Acara PDF, hingga audit log yang bersifat immutable.
 
 ### 🎯 Tujuan
 
-- ✅ Digitalisasi proses manajemen arsip
-- ✅ Meningkatkan efisiensi pengelolaan dokumen
-- ✅ Memudahkan tracking dan pencarian dokumen
-- ✅ Meningkatkan transparansi dan akuntabilitas
+- ✅ Digitalisasi proses manajemen persuratan dan kearsipan
+- ✅ Pengendalian siklus hidup arsip dengan Jadwal Retensi Arsip (JRA) & penyusutan
+- ✅ Keamanan berkas berbasis klasifikasi keamanan dan penyimpanan privat
+- ✅ Transparansi & akuntabilitas melalui log aktivitas immutable (read-only)
 - ✅ Mengurangi penggunaan kertas (paperless)
 
 ---
@@ -31,69 +31,48 @@
 ## ✨ Fitur
 
 ### 🔐 **Manajemen User & Keamanan**
-- Sistem autentikasi dengan role-based access control (RBAC)
-- 3 level akses: **Admin**, **Pimpinan**, dan **Staff**
-- Manajemen user lengkap dengan validasi
-- Log aktivitas untuk audit trail
-- Keamanan password dengan hashing
+- Autentikasi berbasis **Laravel Breeze** dengan role-based access control (**Admin**, **Pimpinan**, **Staff**)
+- Registrasi publik dinonaktifkan — pembuatan akun dikelola penuh oleh Admin
+- Dukungan `kode_unit` per pengguna untuk penomoran naskah dinas
+- Penyimpanan berkas privat di `storage/app/private/` melalui `PrivateFileService`
+- Klasifikasi keamanan akses (`biasa`, `terbatas`, `rahasia`, `sangat_rahasia`)
 
 ### 📨 **Surat Masuk**
-- Input dan kelola surat masuk
-- Auto-generate nomor agenda
-- Upload file surat (PDF, DOC, DOCX, JPG, PNG)
-- Filter berdasarkan status, tanggal, dan pencarian
-- Tracking status: Pending, Disposisi, Selesai
-- Prioritas: Biasa, Penting, Segera
-- Sifat: Biasa, Rahasia, Sangat Rahasia
+- Input dan kelola surat masuk dengan kode klasifikasi (kategori)
+- Auto-generate nomor agenda & upload file surat privat (PDF, DOC, DOCX, JPG, PNG)
+- Filter status (`pending`, `disposisi`, `selesai`), kategori, rentang tanggal, dan pencarian
+- Prioritas (`biasa`, `penting`, `segera`), sifat (`biasa`, `rahasia`, `sangat_rahasia`), dan Soft Delete
 
-### 📤 **Surat Keluar**
-- Buat dan kelola surat keluar
-- Workflow: Draft → Approved → Sent
-- Upload file surat
-- Filter dan pencarian
-- Tracking status pengiriman
+### 📤 **Surat Keluar (Verifikasi Berjenjang)**
+- Penomoran surat berbasis kode klasifikasi & kode unit kerja
+- Alur verifikasi berjenjang: `draft` → `menunggu_verifikasi` → `diverifikasi` / `ditolak` → `approved` (Pimpinan) → `sent` (Terkirim)
+- Upload & download file surat secara privat + Soft Delete
 
 ### 📋 **Disposisi**
-- Buat disposisi dari surat masuk
-- Assign ke user tertentu
-- Tracking status: Pending, Dibaca, Proses, Selesai
-- Upload file lampiran
-- Batas waktu penyelesaian
-- Notifikasi real-time
+- Buat disposisi langsung dari surat masuk dan tugaskan ke user terkait
+- Tracking status (`pending`, `dibaca`, `proses`, `selesai`), batas waktu, dan file lampiran
+- Notifikasi otomatis kepada penerima disposisi + Soft Delete
 
-### 🗄️ **Arsip Dokumen**
-- Kategorisasi dokumen
-- Upload dan kelola arsip
-- Sistem tagging untuk pencarian
-- Filter berdasarkan kategori dan tanggal
-- Download dokumen
+### 🗄️ **Arsip Dokumen, Klasifikasi Berjenjang & JRA**
+- Kode klasifikasi arsip berjenjang (`parent_id` & `tingkat`: primer → sekunder → tersier)
+- Pengaturan **Jadwal Retensi Arsip (JRA)**: retensi aktif, retensi inaktif, dan nasib akhir (`musnah`, `permanen`, `dinilai_kembali`)
+- Pelacakan status siklus hidup arsip (`aktif`, `inaktif`, `musnah`, `statis`), tagging, dan klasifikasi keamanan
+- Penyimpanan dokumen privat (maks. 10 MB) + Soft Delete
+
+### ♻️ **Penyusutan Arsip & Berita Acara PDF**
+- Pengelolaan usulan penyusutan arsip (`pemindahan`, `pemusnahan`, `penyerahan`)
+- Alur persetujuan (`draft` / `diajukan` → `disetujui` / `ditolak` → `eksekusi`)
+- Cetak **Berita Acara Penyusutan** otomatis dalam format **PDF**
 
 ### 📊 **Laporan & Statistik**
-- Dashboard statistik real-time
-- Export laporan ke **PDF** dan **Excel**
-- Laporan per periode (custom date range)
-- Statistik per kategori
-- Laporan lengkap (gabungan semua data)
+- Dashboard statistik sesuai role & halaman statistik terpusat
+- Export **PDF**: Surat Masuk, Surat Keluar, Disposisi, Arsip, dan Laporan Lengkap
+- Export **Excel**: Surat Masuk, Surat Keluar, Disposisi, dan Arsip
 
-### 🔔 **Notifikasi**
-- Notifikasi real-time
-- Notifikasi untuk disposisi baru
-- Notifikasi untuk surat masuk/keluar
-- Badge counter notifikasi
-- Mark as read/unread
-
-### ⚙️ **Pengaturan Sistem**
-- Konfigurasi aplikasi
-- Pengaturan instansi
-- Pengaturan file upload
-- Pengaturan notifikasi
-- Retensi log
-
-### 📝 **Log Aktivitas**
-- Pencatatan semua aktivitas user
-- Filter berdasarkan modul, user, dan tanggal
-- Detail log dengan IP address dan user agent
-- Hapus log lama otomatis
+### 🔔 **Notifikasi, Pengaturan & Log Aktivitas**
+- Notifikasi in-app dengan counter belum dibaca & tandai semua terbaca
+- Pengaturan identitas aplikasi, instansi, batas upload, dan notifikasi (Admin)
+- **Log Aktivitas Immutable (Read-Only)**: mencatat semua aksi user, modul, IP address, dan user agent — tidak dapat dihapus untuk menjaga integritas audit
 
 ---
 
@@ -101,11 +80,11 @@
 
 ### **Persyaratan Sistem**
 
-- PHP >= 8.1
+- PHP >= 8.1 (ekstensi: `pdo_mysql`, `mbstring`, `xml`, `gd`, `zip`, `fileinfo`)
 - Composer
 - Node.js & NPM
-- Database (MySQL/MariaDB/PostgreSQL)
-- Web Server (Apache/Nginx)
+- MySQL / MariaDB
+- Web Server (Apache / Nginx)
 
 ### **Langkah Instalasi**
 
@@ -128,9 +107,10 @@
    ```
 
 4. **Konfigurasi Database**
-   
+
    Edit file `.env` dan sesuaikan konfigurasi database:
    ```env
+   APP_NAME=Arsiparis
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
    DB_PORT=3306
@@ -144,6 +124,11 @@
    php artisan migrate
    php artisan db:seed
    ```
+   *(Opsional) Tambah 25+ data dummy lengkap dengan file PDF di semua modul:*
+   ```bash
+   php artisan db:seed --class=BulkDummyDataSeeder
+   php artisan db:seed --class=AttachDummyFilesSeeder
+   ```
 
 6. **Build Assets**
    ```bash
@@ -152,150 +137,91 @@
    npm run dev
    ```
 
-7. **Setup Storage Link**
-   ```bash
-   php artisan storage:link
-   ```
-
-8. **Jalankan Server**
+7. **Jalankan Server**
    ```bash
    php artisan serve
    ```
-
-   Aplikasi akan berjalan di `http://localhost:8000`
+   Akses aplikasi di `http://127.0.0.1:8000`.
 
 ### **Default Login**
 
-Setelah menjalankan seeder, gunakan kredensial berikut:
+Setelah menjalankan `DemoDataSeeder`, gunakan kredensial berikut:
 
-- **Admin:**
-  - Email: `admin@example.com`
-  - Password: `password123`
+- **Admin:** `admin@example.com` / `password123`
+- **Pimpinan:** `user2@example.com` / `password123`
+- **Staff:** `user3@example.com` / `password123`
 
-- **Pimpinan:**
-  - Email: `user2@example.com`
-  - Password: `password123`
-
-- **Staff:**
-  - Email: `user3@example.com`
-  - Password: `password123`
-
-> ⚠️ **PENTING:** Ganti password default setelah login pertama kali!
+> ⚠️ **PENTING:** Ganti password default setelah login pertama kali melalui menu **Profile** (`/profile`).
 
 ---
 
 ## 📖 Penggunaan
 
-### **Untuk Admin**
+- **Admin**: Kelola user (`/admin/users`), klasifikasi & JRA (`/admin/kategori`), pantau log aktivitas immutable (`/admin/log-aktivitas`), dan atur sistem (`/admin/pengaturan`).
+- **Pimpinan**: Pantau statistik, buat disposisi, lakukan verifikasi/approve surat keluar, setujui penyusutan arsip, dan unduh laporan.
+- **Staff**: Input surat masuk, buat & ajukan verifikasi surat keluar, tindak lanjuti disposisi, dan kelola arsip dokumen.
 
-1. Login dengan akun admin
-2. Akses dashboard admin untuk melihat statistik
-3. Kelola user melalui menu **Manajemen User**
-4. Kelola kategori arsip
-5. Lihat log aktivitas sistem
-6. Konfigurasi pengaturan aplikasi
-
-### **Untuk Pimpinan**
-
-1. Login dengan akun pimpinan
-2. Lihat dashboard dengan statistik disposisi
-3. Buat disposisi untuk surat masuk
-4. Approve surat keluar
-5. Lihat laporan
-
-### **Untuk Staff**
-
-1. Login dengan akun staff
-2. Input surat masuk dan surat keluar
-3. Lihat disposisi yang ditugaskan
-4. Update status disposisi
-5. Kelola arsip dokumen
+Detail lengkap tersedia di [DOCUMENTATION.md](DOCUMENTATION.md).
 
 ---
 
 ## 🛠️ Teknologi
 
-### **Backend**
-- **Laravel 10.x** - PHP Framework
-- **MySQL/MariaDB** - Database
-- **Laravel Sanctum** - API Authentication
-
-### **Frontend**
-- **Bootstrap 5.3** - CSS Framework
-- **Bootstrap Icons** - Icon Library
-- **Alpine.js** - JavaScript Framework
-- **Tailwind CSS** - Utility-first CSS
-- **Vite** - Build Tool
-
-### **Libraries**
-- **DomPDF** - PDF Generation
-- **Maatwebsite Excel** - Excel Export
-- **Carbon** - Date/Time Handling
+- **Backend**: Laravel 10.x, Laravel Breeze, Laravel Sanctum, MySQL/MariaDB
+- **Frontend**: Blade, Bootstrap 5.3, Bootstrap Icons, Tailwind CSS 3, Alpine.js, Vite
+- **Export & Utilitas**: `barryvdh/laravel-dompdf` (PDF), `maatwebsite/excel` (Excel), Carbon
 
 ---
 
 ## 📁 Struktur Proyek
 
-```
+```text
 arsiparis/
 ├── app/
-│   ├── Http/Controllers/    # Controller aplikasi
-│   ├── Models/              # Model Eloquent
 │   ├── Exports/             # Excel Export Classes
+│   ├── Http/Controllers/    # Controller aplikasi (termasuk PenyusutanController)
+│   ├── Models/              # Model Eloquent (Arsip, SuratMasuk, SuratKeluar, Disposisi, Kategori, Penyusutan, User)
+│   ├── Services/            # PrivateFileService (penyimpanan berkas privat)
 │   └── View/Components/     # Blade Components
 ├── database/
-│   ├── migrations/          # Database migrations
-│   └── seeders/             # Database seeders
+│   ├── migrations/          # Skema tabel & fitur ANRI/JRA
+│   └── seeders/             # PengaturanSeeder, DemoDataSeeder, BulkDummyDataSeeder, AttachDummyFilesSeeder
 ├── resources/
-│   ├── views/               # Blade templates
+│   ├── views/               # Blade templates (surat-masuk, surat-keluar, disposisi, arsip, penyusutan, laporan, admin)
 │   ├── css/                 # Stylesheet
 │   └── js/                  # JavaScript
 ├── routes/
 │   ├── web.php              # Web routes
-│   └── api.php              # API routes
-└── public/
-    └── uploads/             # File uploads
+│   └── auth.php             # Auth routes (registrasi publik nonaktif)
+├── storage/app/private/     # Penyimpanan berkas privat (surat_masuk, surat_keluar, arsip)
+├── public/uploads/          # Lampiran disposisi
+└── tests/Feature/           # AnriComplianceTest & feature tests lainnya
 ```
-
----
-
-## 🔒 Keamanan
-
-- ✅ Password hashing dengan bcrypt
-- ✅ CSRF protection
-- ✅ SQL injection prevention (Eloquent ORM)
-- ✅ XSS protection
-- ✅ File upload validation
-- ✅ Role-based access control
-- ✅ Session management
-- ✅ Rate limiting pada login
 
 ---
 
 ## 📊 Database
 
-Sistem menggunakan 8 tabel utama:
+Sistem menggunakan **11 tabel utama**:
 
-1. **users** - Data pengguna
-2. **surat_masuk** - Surat masuk
-3. **surat_keluar** - Surat keluar
-4. **disposisi** - Disposisi surat
-5. **arsip** - Arsip dokumen
-6. **kategori** - Kategori arsip
-7. **notifikasi** - Notifikasi sistem
-8. **log_aktivitas** - Log aktivitas user
-9. **pengaturan** - Pengaturan sistem
+1. **users** — Data pengguna, role, unit kerja, dan `kode_unit`
+2. **kategori** — Kode klasifikasi arsip berjenjang & Jadwal Retensi Arsip (JRA)
+3. **surat_masuk** — Data surat masuk (soft delete)
+4. **surat_keluar** — Data surat keluar & riwayat verifikasi berjenjang (soft delete)
+5. **disposisi** — Disposisi surat masuk (soft delete)
+6. **arsip** — Arsip dokumen, klasifikasi keamanan, & status retensi (soft delete)
+7. **penyusutan** — Usulan penyusutan arsip & data Berita Acara
+8. **penyusutan_arsip** — Tabel pivot relasi penyusutan dan arsip
+9. **notifikasi** — Notifikasi pengguna
+10. **log_aktivitas** — Log audit aktivitas (immutable / read-only)
+11. **pengaturan** — Konfigurasi sistem & instansi
 
 ---
 
 ## 🧪 Testing
 
 ```bash
-# Run tests
 php artisan test
-
-# Run dengan coverage
-php artisan test --coverage
 ```
 
 ---
@@ -304,11 +230,7 @@ php artisan test --coverage
 
 Proyek ini menggunakan lisensi **MIT License**.
 
----
-
 ## 👥 Developer
-
-Dikembangkan oleh:
 
 - **Izra Rafif Rabbani**
 - **Adniel Rama Ezaputra**
@@ -316,22 +238,8 @@ Dikembangkan oleh:
 
 ---
 
-## 📞 Kontak & Support
-
-Untuk pertanyaan, bug report, atau feature request, silakan buat issue di repository ini.
-
----
-
-## 🙏 Terima Kasih
-
-Terima kasih telah menggunakan **Arsiparis**! Semoga sistem ini dapat membantu meningkatkan efisiensi manajemen arsip di organisasi Anda.
-
----
-
 <div align="center">
 
-**Made with ❤️ using Laravel**
-
-⭐ Star repository ini jika proyek ini membantu Anda!
+**Arsiparis — Made with Laravel**
 
 </div>
