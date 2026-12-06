@@ -1,4 +1,4 @@
-# 📚 Dokumentasi E-Arsip
+# 📚 Dokumentasi Arsiparis
 
 ## Daftar Isi
 
@@ -21,8 +21,8 @@
 2. **Clone/Download Proyek**
    ```bash
    cd C:\laragon\www
-   git clone [repository-url] e-arsip
-   cd e-arsip
+   git clone https://github.com/IzraRR/Arsiparis.git arsiparis
+   cd arsiparis
    ```
 
 3. **Install Dependencies**
@@ -41,12 +41,12 @@
    
    Buat database baru di phpMyAdmin atau MySQL:
    ```sql
-   CREATE DATABASE e_arsip;
+   CREATE DATABASE db_arsiparis;
    ```
    
    Edit `.env`:
    ```env
-   DB_DATABASE=e_arsip
+   DB_DATABASE=db_arsiparis
    DB_USERNAME=root
    DB_PASSWORD=
    ```
@@ -64,7 +64,7 @@
 
 8. **Akses Aplikasi**
    
-   Buka browser: `http://localhost/e-arsip/public`
+   Buka browser: `http://localhost/arsiparis/public` atau jalankan `php artisan serve` (`http://127.0.0.1:8000`)
 
 ---
 
@@ -74,9 +74,9 @@
 
 1. Buka aplikasi di browser
 2. Login dengan kredensial default:
-   - **Admin:** admin@earsip.com / password
-   - **Pimpinan:** pimpinan@earsip.com / password
-   - **Staff:** staff@earsip.com / password
+   - **Admin:** `admin@example.com` / `password123`
+   - **Pimpinan:** `user2@example.com` / `password123`
+   - **Staff:** `user3@example.com` / `password123`
 3. **PENTING:** Ganti password setelah login pertama!
 
 ### **Input Surat Masuk (Staff/Admin)**
@@ -229,8 +229,8 @@ Jika mengalami masalah, silakan:
 
 ---
 
-**Versi Dokumentasi:** 1.0  
-**Terakhir Update:** 2024
+**Versi Dokumentasi:** 1.1  
+**Terakhir Update:** 2026
 
 
 

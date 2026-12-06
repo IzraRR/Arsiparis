@@ -1,4 +1,4 @@
-# 📁 E-Arsip - Sistem Manajemen Arsip Elektronik
+# 📁 Arsiparis - Sistem Manajemen Arsip Elektronik
 
 <div align="center">
 
@@ -14,9 +14,9 @@
 
 ---
 
-## 📋 Tentang E-Arsip
+## 📋 Tentang Arsiparis
 
-**E-Arsip** adalah aplikasi web berbasis Laravel yang dirancang untuk membantu organisasi dalam mengelola arsip elektronik secara efisien dan terstruktur. Sistem ini menyediakan solusi lengkap untuk manajemen surat masuk, surat keluar, disposisi, dan arsip dokumen dengan fitur keamanan berbasis role (Admin, Pimpinan, Staff).
+**Arsiparis** adalah aplikasi web berbasis Laravel yang dirancang untuk membantu organisasi dalam mengelola arsip elektronik secara efisien dan terstruktur. Sistem ini menyediakan solusi lengkap untuk manajemen surat masuk, surat keluar, disposisi, dan arsip dokumen dengan fitur keamanan berbasis role (Admin, Pimpinan, Staff).
 
 ### 🎯 Tujuan
 
@@ -111,8 +111,8 @@
 
 1. **Clone Repository**
    ```bash
-   git clone https://github.com/yourusername/e-arsip.git
-   cd e-arsip
+   git clone https://github.com/IzraRR/Arsiparis.git
+   cd Arsiparis
    ```
 
 2. **Install Dependencies**
@@ -134,7 +134,7 @@
    DB_CONNECTION=mysql
    DB_HOST=127.0.0.1
    DB_PORT=3306
-   DB_DATABASE=e_arsip
+   DB_DATABASE=db_arsiparis
    DB_USERNAME=root
    DB_PASSWORD=
    ```
@@ -170,15 +170,15 @@ Setelah menjalankan seeder, gunakan kredensial berikut:
 
 - **Admin:**
   - Email: `admin@example.com`
-  - Password: `password`
+  - Password: `password123`
 
 - **Pimpinan:**
-  - Email: `pimpinan@example.com`
-  - Password: `password`
+  - Email: `user2@example.com`
+  - Password: `password123`
 
 - **Staff:**
-  - Email: `staff@example.com`
-  - Password: `password`
+  - Email: `user3@example.com`
+  - Password: `password123`
 
 > ⚠️ **PENTING:** Ganti password default setelah login pertama kali!
 
@@ -237,7 +237,7 @@ Setelah menjalankan seeder, gunakan kredensial berikut:
 ## 📁 Struktur Proyek
 
 ```
-e-arsip/
+arsiparis/
 ├── app/
 │   ├── Http/Controllers/    # Controller aplikasi
 │   ├── Models/              # Model Eloquent
@@ -324,7 +324,7 @@ Untuk pertanyaan, bug report, atau feature request, silakan buat issue di reposi
 
 ## 🙏 Terima Kasih
 
-Terima kasih telah menggunakan **E-Arsip**! Semoga sistem ini dapat membantu meningkatkan efisiensi manajemen arsip di organisasi Anda.
+Terima kasih telah menggunakan **Arsiparis**! Semoga sistem ini dapat membantu meningkatkan efisiensi manajemen arsip di organisasi Anda.
 
 ---
 
