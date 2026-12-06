@@ -61,8 +61,9 @@
    php artisan migrate
    php artisan db:seed
    ```
-   *(Opsional) Untuk menambahkan minimal 25 data dummy beserta file PDF di seluruh modul utama:*
+   *(Opsional) Untuk menambahkan data dummy lengkap (surat, arsip, disposisi, penyusutan, JRA, dan file PDF):*
    ```bash
+   php artisan db:seed --class=PenyusutanJraDummySeeder
    php artisan db:seed --class=BulkDummyDataSeeder
    php artisan db:seed --class=AttachDummyFilesSeeder
    ```

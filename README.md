@@ -124,8 +124,9 @@
    php artisan migrate
    php artisan db:seed
    ```
-   *(Opsional) Tambah 25+ data dummy lengkap dengan file PDF di semua modul:*
+   *(Opsional) Tambah data dummy lengkap (penyusutan, JRA, surat, arsip, disposisi, dan file PDF):*
    ```bash
+   php artisan db:seed --class=PenyusutanJraDummySeeder
    php artisan db:seed --class=BulkDummyDataSeeder
    php artisan db:seed --class=AttachDummyFilesSeeder
    ```
@@ -232,9 +233,7 @@ Proyek ini menggunakan lisensi **MIT License**.
 
 ## 👥 Developer
 
-- **Izra Rafif Rabbani**
-- **Adniel Rama Ezaputra**
-- **Muhammad Rizky**
+- **Izra Rafif Rabbani | 231011401731**
 
 ---
 

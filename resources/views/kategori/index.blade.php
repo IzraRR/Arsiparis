@@ -40,7 +40,7 @@
                             <td>
                                 <span class="badge bg-light text-dark border">Tk. {{ $item->tingkat ?? 1 }}</span>
                                 @if($item->parent)
-                                    <small class="d-block text-muted">Induk: {{ $item->parent->kode }}</small>
+                                    <small class="d-block text-muted">Induk: {{ $item->parent->kode }} - {{ $item->parent->nama_kategori }}</small>
                                 @endif
                             </td>
                             <td>

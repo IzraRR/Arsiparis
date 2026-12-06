@@ -237,7 +237,7 @@
                     <div class="col-md-6 text-md-end">
                         <small class="text-muted">
                             <strong>Developed by:</strong> 
-                            Izra Rafif Rabbani, Adniel Rama Ezaputra, Muhammad Rizky
+                            Izra Rafif Rabbani | 231011401731
                         </small>
                     </div>
                 </div>

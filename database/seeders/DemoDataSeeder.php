@@ -41,23 +41,28 @@ class DemoDataSeeder extends Seeder
         }
         DB::table('users')->insert($users);
 
-        /** KATEGORI **/
+        /** KATEGORI (Kode Klasifikasi Standar ANRI & JRA - anti duplikat) **/
         $kategoriList = [
-            ['kode' => 'ADM', 'nama_kategori' => 'Administrasi', 'deskripsi' => 'Dokumen administrasi umum'],
-            ['kode' => 'HKM', 'nama_kategori' => 'Hukum', 'deskripsi' => 'Surat keputusan dan regulasi'],
-            ['kode' => 'KGM', 'nama_kategori' => 'Kepegawaian', 'deskripsi' => 'Surat kepegawaian'],
-            ['kode' => 'KPN', 'nama_kategori' => 'Keuangan', 'deskripsi' => 'Dokumen keuangan'],
-            ['kode' => 'LAP', 'nama_kategori' => 'Laporan', 'deskripsi' => 'Laporan kegiatan'],
+            ['kode' => '000', 'nama_kategori' => 'Umum', 'deskripsi' => 'Urusan umum, ketatausahaan, dan rumah tangga instansi', 'retensi_aktif' => 2, 'retensi_inaktif' => 3, 'nasib_akhir' => 'musnah'],
+            ['kode' => '100', 'nama_kategori' => 'Pemerintahan & Hukum', 'deskripsi' => 'Kebijakan pemerintahan, peraturan, dan produk hukum', 'retensi_aktif' => 5, 'retensi_inaktif' => 10, 'nasib_akhir' => 'permanen'],
+            ['kode' => '800', 'nama_kategori' => 'Kepegawaian', 'deskripsi' => 'Administrasi kepegawaian dan pembinaan SDM', 'retensi_aktif' => 3, 'retensi_inaktif' => 5, 'nasib_akhir' => 'dinilai_kembali'],
+            ['kode' => '900', 'nama_kategori' => 'Keuangan', 'deskripsi' => 'Pengelolaan anggaran dan pertanggungjawaban keuangan', 'retensi_aktif' => 5, 'retensi_inaktif' => 5, 'nasib_akhir' => 'musnah'],
         ];
 
         foreach ($kategoriList as $kategori) {
-            DB::table('kategori')->insert([
-                'kode' => $kategori['kode'],
-                'nama_kategori' => $kategori['nama_kategori'],
-                'deskripsi' => $kategori['deskripsi'],
-                'created_at' => now(),
-                'updated_at' => now(),
-            ]);
+            DB::table('kategori')->updateOrInsert(
+                ['kode' => $kategori['kode']],
+                [
+                    'nama_kategori' => $kategori['nama_kategori'],
+                    'deskripsi' => $kategori['deskripsi'],
+                    'tingkat' => 1,
+                    'retensi_aktif' => $kategori['retensi_aktif'],
+                    'retensi_inaktif' => $kategori['retensi_inaktif'],
+                    'nasib_akhir' => $kategori['nasib_akhir'],
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]
+            );
         }
 
         $kategoriIds = DB::table('kategori')->pluck('id')->toArray();
@@ -118,7 +123,7 @@ class DemoDataSeeder extends Seeder
                 'judul' => $faker->sentence(5),
                 'kategori_id' => $faker->randomElement($kategoriIds),
                 'tanggal_dokumen' => $tanggalDokumen,
-                'file_dokumen' => null,
+                'file_dokumen' => '',
                 'keterangan' => $faker->sentence(10),
                 'tags' => implode(',', $faker->words(3)),
                 'user_id' => $faker->randomElement($userIds),

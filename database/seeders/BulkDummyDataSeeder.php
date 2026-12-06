@@ -52,30 +52,9 @@ class BulkDummyDataSeeder extends Seeder
             $staffIds = $userIds;
         }
 
-        // Pastikan ada kategori
-        $kategoriList = [
-            ['kode' => 'ADM', 'nama_kategori' => 'Administrasi Umum', 'deskripsi' => 'Dokumen administrasi umum', 'retensi_aktif' => 2, 'retensi_inaktif' => 3, 'nasib_akhir' => 'musnah'],
-            ['kode' => 'HKM', 'nama_kategori' => 'Hukum & Regulasi', 'deskripsi' => 'Surat keputusan dan regulasi', 'retensi_aktif' => 5, 'retensi_inaktif' => 10, 'nasib_akhir' => 'permanen'],
-            ['kode' => 'KPG', 'nama_kategori' => 'Kepegawaian', 'deskripsi' => 'Dokumen kepegawaian', 'retensi_aktif' => 3, 'retensi_inaktif' => 5, 'nasib_akhir' => 'dinilai_kembali'],
-            ['kode' => 'KEU', 'nama_kategori' => 'Keuangan', 'deskripsi' => 'Dokumen pertanggungjawaban keuangan', 'retensi_aktif' => 5, 'retensi_inaktif' => 5, 'nasib_akhir' => 'musnah'],
-            ['kode' => 'LAP', 'nama_kategori' => 'Laporan & Evaluasi', 'deskripsi' => 'Laporan kegiatan dan evaluasi', 'retensi_aktif' => 2, 'retensi_inaktif' => 5, 'nasib_akhir' => 'permanen'],
-            ['kode' => 'INF', 'nama_kategori' => 'Teknologi Informasi', 'deskripsi' => 'Dokumen sistem dan infrastruktur TI', 'retensi_aktif' => 2, 'retensi_inaktif' => 3, 'nasib_akhir' => 'musnah'],
-        ];
-
-        foreach ($kategoriList as $kat) {
-            if (!DB::table('kategori')->where('kode', $kat['kode'])->exists()) {
-                DB::table('kategori')->insert([
-                    'kode' => $kat['kode'],
-                    'nama_kategori' => $kat['nama_kategori'],
-                    'deskripsi' => $kat['deskripsi'],
-                    'tingkat' => 1,
-                    'retensi_aktif' => $kat['retensi_aktif'],
-                    'retensi_inaktif' => $kat['retensi_inaktif'],
-                    'nasib_akhir' => $kat['nasib_akhir'],
-                    'created_at' => now(),
-                    'updated_at' => now(),
-                ]);
-            }
+        // Pastikan skema klasifikasi & JRA tersedia (tanpa duplikat kode huruf)
+        if (DB::table('kategori')->count() === 0) {
+            $this->call(PenyusutanJraDummySeeder::class);
         }
 
         $kategoris = DB::table('kategori')->get();
