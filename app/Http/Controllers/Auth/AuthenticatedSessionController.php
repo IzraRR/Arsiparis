@@ -6,18 +6,21 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\LoginRequest;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\View\View;
 
 class AuthenticatedSessionController extends Controller
 {
     /**
      * Display the login view.
      */
-    public function create(): View
+    public function create(): Response
     {
-        return view('auth.login');
+        return response()
+            ->view('auth.login')
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->header('Pragma', 'no-cache');
     }
 
     /**
@@ -52,7 +55,9 @@ class AuthenticatedSessionController extends Controller
             'created_at' => now(),
         ]);
 
-        // Redirect berdasarkan role
+        // Redirect langsung ke dashboard sesuai role (hindari url.intended lintas-role / endpoint JSON)
+        $request->session()->forget('url.intended');
+
         return $this->redirectBasedOnRole($user);
     }
 
@@ -63,13 +68,13 @@ class AuthenticatedSessionController extends Controller
     {
         switch ($user->role) {
             case 'admin':
-                return redirect()->intended(route('admin.dashboard'));
+                return redirect()->route('admin.dashboard');
             case 'pimpinan':
-                return redirect()->intended(route('pimpinan.dashboard'));
+                return redirect()->route('pimpinan.dashboard');
             case 'staff':
-                return redirect()->intended(route('staff.dashboard'));
+                return redirect()->route('staff.dashboard');
             default:
-                return redirect()->intended(route('dashboard'));
+                return redirect()->route('dashboard');
         }
     }
 
@@ -97,6 +102,6 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerateToken();
 
-        return redirect('/');
+        return redirect()->route('login');
     }
 }

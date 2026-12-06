@@ -440,12 +440,34 @@
 
     <!-- Notifikasi Real-time Script -->
     <script>
+    const jsonHeaders = {
+        'Accept': 'application/json',
+        'X-Requested-With': 'XMLHttpRequest'
+    };
+
+    let notifInterval = null;
+
     // Load notifikasi preview
     function loadNotifikasiPreview() {
-        fetch('{{ route("notifikasi.unread-count") }}')
-            .then(response => response.json())
+        fetch('{{ route("notifikasi.unread-count") }}', {
+            headers: jsonHeaders,
+            credentials: 'same-origin'
+        })
+            .then(response => {
+                if (response.status === 401 || response.status === 419) {
+                    if (notifInterval) {
+                        clearInterval(notifInterval);
+                        notifInterval = null;
+                    }
+                    return null;
+                }
+                if (!response.ok) return null;
+                return response.json();
+            })
             .then(data => {
+                if (!data) return;
                 const badge = document.getElementById('notif-badge');
+                if (!badge) return;
                 if (data.count > 0) {
                     badge.textContent = data.count;
                     badge.style.display = 'block';
@@ -453,24 +475,39 @@
                     badge.style.display = 'none';
                 }
             })
-            .catch(error => console.error('Error:', error));
+            .catch(() => {});
     }
 
     // Load preview list saat dropdown dibuka
     document.getElementById('notifDropdown')?.addEventListener('click', function() {
-        fetch('{{ route("notifikasi.latest") }}')
-            .then(response => response.json())
+        fetch('{{ route("notifikasi.latest") }}', {
+            headers: jsonHeaders,
+            credentials: 'same-origin'
+        })
+            .then(response => response.ok ? response.json() : null)
             .then(data => {
-                document.getElementById('notif-preview-list').innerHTML = data.html;
+                if (data && data.html) {
+                    document.getElementById('notif-preview-list').innerHTML = data.html;
+                }
             })
-            .catch(error => console.error('Error:', error));
+            .catch(() => {});
+    });
+
+    // Hentikan polling sebelum form logout dikirim
+    document.querySelectorAll('form[action*="logout"]').forEach(form => {
+        form.addEventListener('submit', function() {
+            if (notifInterval) {
+                clearInterval(notifInterval);
+                notifInterval = null;
+            }
+        });
     });
 
     // Update badge setiap 30 detik
-    setInterval(loadNotifikasiPreview, 3000);
+    notifInterval = setInterval(loadNotifikasiPreview, 30000);
 
     // Load pertama kali
     loadNotifikasiPreview();
-</script>
+    </script>
 </body>
 </html>

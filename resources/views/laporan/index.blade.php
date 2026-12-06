@@ -277,7 +277,13 @@
         document.getElementById('loadingState').style.display = 'block';
         document.getElementById('statistikSection').style.display = 'none';
 
-        fetch(`{{ route('laporan.statistik') }}?start_date=${currentStartDate}&end_date=${currentEndDate}`)
+        fetch(`{{ route('laporan.statistik') }}?start_date=${currentStartDate}&end_date=${currentEndDate}`, {
+            headers: {
+                'Accept': 'application/json',
+                'X-Requested-With': 'XMLHttpRequest'
+            },
+            credentials: 'same-origin'
+        })
             .then(response => response.json())
             .then(data => {
                 // Update Surat Masuk
