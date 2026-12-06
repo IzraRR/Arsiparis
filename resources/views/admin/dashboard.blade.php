@@ -210,15 +210,27 @@
 @push('scripts')
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 <script>
+    function getChartPalette(theme) {
+        const isDark = theme === 'dark';
+        return {
+            legendColor: isDark ? '#e2e8f0' : '#334155',
+            borderColor: isDark ? '#0a183b' : '#ffffff'
+        };
+    }
+
+    const initialPalette = getChartPalette(document.documentElement.getAttribute('data-theme') || 'dark');
+
     // Chart Surat Masuk
     const ctxMasuk = document.getElementById('chartSuratMasuk');
-    new Chart(ctxMasuk, {
+    const chartMasuk = new Chart(ctxMasuk, {
         type: 'doughnut',
         data: {
             labels: ['Pending', 'Disposisi', 'Selesai'],
             datasets: [{
                 data: [{{ $surat_masuk_pending }}, {{ $surat_masuk_disposisi }}, {{ $surat_masuk_selesai }}],
-                backgroundColor: ['#ffc107', '#17a2b8', '#28a745']
+                backgroundColor: ['#f59e0b', '#0ea5e9', '#16a34a'],
+                borderColor: initialPalette.borderColor,
+                borderWidth: 2
             }]
         },
         options: {
@@ -226,7 +238,8 @@
             maintainAspectRatio: false,
             plugins: {
                 legend: {
-                    position: 'bottom'
+                    position: 'bottom',
+                    labels: { color: initialPalette.legendColor }
                 }
             }
         }
@@ -234,13 +247,15 @@
 
     // Chart Surat Keluar
     const ctxKeluar = document.getElementById('chartSuratKeluar');
-    new Chart(ctxKeluar, {
+    const chartKeluar = new Chart(ctxKeluar, {
         type: 'doughnut',
         data: {
             labels: ['Draft', 'Approved', 'Terkirim'],
             datasets: [{
                 data: [{{ $surat_keluar_draft }}, {{ $surat_keluar_approved }}, {{ $surat_keluar_sent }}],
-                backgroundColor: ['#6c757d', '#007bff', '#28a745']
+                backgroundColor: ['#64748b', '#2563eb', '#16a34a'],
+                borderColor: initialPalette.borderColor,
+                borderWidth: 2
             }]
         },
         options: {
@@ -248,10 +263,21 @@
             maintainAspectRatio: false,
             plugins: {
                 legend: {
-                    position: 'bottom'
+                    position: 'bottom',
+                    labels: { color: initialPalette.legendColor }
                 }
             }
         }
+    });
+
+    // Sinkronkan warna Chart otomatis saat Dark / Light mode diganti
+    window.addEventListener('arsiparis-theme-change', function(e) {
+        const p = getChartPalette(e.detail.theme);
+        [chartMasuk, chartKeluar].forEach(chart => {
+            chart.options.plugins.legend.labels.color = p.legendColor;
+            chart.data.datasets[0].borderColor = p.borderColor;
+            chart.update();
+        });
     });
 </script>
 @endpush
