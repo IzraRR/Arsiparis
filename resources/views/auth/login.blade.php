@@ -18,95 +18,95 @@
         }
 
         html, body {
-            height: 100%;
+            min-height: 100vh;
             font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
-            color: #0f172a;
-            background: #ffffff;
+            color: #f8fafc;
+            background: #030712;
             overflow-x: hidden;
         }
 
-        .split-layout {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            min-height: 100vh;
-            width: 100%;
-        }
-
-        /* =========================================================
-           LEFT PANEL — FUTURISTIC MIDNIGHT NAVY SHOWCASE
-           ========================================================= */
-        .hero-panel {
+        body {
             position: relative;
-            background:
-                radial-gradient(circle at 75% 22%, rgba(37, 99, 235, 0.42), transparent 48%),
-                radial-gradient(circle at 20% 82%, rgba(14, 165, 233, 0.28), transparent 46%),
-                linear-gradient(155deg, #030712 0%, #09183c 48%, #0c2668 100%);
-            color: #ffffff;
-            padding: 2.75rem 3.75rem;
             display: flex;
             flex-direction: column;
-            justify-content: space-between;
-            overflow: hidden;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.25rem;
+            background:
+                radial-gradient(ellipse 70% 55% at 50% 10%, rgba(37, 99, 235, 0.34), transparent 65%),
+                radial-gradient(ellipse 55% 45% at 15% 85%, rgba(14, 165, 233, 0.24), transparent 60%),
+                radial-gradient(ellipse 50% 40% at 88% 80%, rgba(20, 184, 166, 0.16), transparent 60%),
+                linear-gradient(160deg, #020617 0%, #071433 50%, #0a1f52 100%);
             isolation: isolate;
         }
 
         /* Moving Perspective Tech Grid */
         .cyber-grid {
-            position: absolute;
-            inset: -40px;
+            position: fixed;
+            inset: -48px;
             background-image:
-                linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px);
-            background-size: 46px 46px;
-            animation: gridDrift 18s linear infinite;
-            -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 30%, transparent 100%);
-            mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 30%, transparent 100%);
+                linear-gradient(to right, rgba(56, 189, 248, 0.065) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.065) 1px, transparent 1px);
+            background-size: 48px 48px;
+            animation: gridDrift 20s linear infinite;
+            -webkit-mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 22%, transparent 100%);
+            mask-image: radial-gradient(ellipse 80% 75% at 50% 50%, #000 22%, transparent 100%);
             pointer-events: none;
             z-index: 0;
         }
 
         @keyframes gridDrift {
             0%   { transform: translate(0, 0); }
-            100% { transform: translate(46px, 46px); }
+            100% { transform: translate(48px, 48px); }
         }
 
-        /* Drifting Aurora Orbs */
+        /* Ambient Aurora Orbs shining through the glass */
         .aurora-orb {
-            position: absolute;
+            position: fixed;
             border-radius: 50%;
-            filter: blur(75px);
+            filter: blur(85px);
             pointer-events: none;
             z-index: 0;
-            animation: orbDrift 11s ease-in-out infinite alternate;
+            animation: orbDrift 13s ease-in-out infinite alternate;
         }
 
         .aurora-orb-1 {
-            width: 360px;
-            height: 360px;
-            background: rgba(37, 99, 235, 0.45);
-            top: -110px;
-            right: -90px;
+            width: 420px;
+            height: 420px;
+            background: rgba(37, 99, 235, 0.38);
+            top: -120px;
+            left: 12%;
         }
 
         .aurora-orb-2 {
-            width: 300px;
-            height: 300px;
-            background: rgba(56, 189, 248, 0.34);
-            bottom: -100px;
-            left: -80px;
-            animation-delay: -4s;
-            animation-duration: 14s;
+            width: 360px;
+            height: 360px;
+            background: rgba(56, 189, 248, 0.28);
+            bottom: -110px;
+            right: 10%;
+            animation-delay: -5s;
+            animation-duration: 16s;
+        }
+
+        .aurora-orb-3 {
+            width: 260px;
+            height: 260px;
+            background: rgba(20, 184, 166, 0.2);
+            top: 45%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation-duration: 10s;
         }
 
         @keyframes orbDrift {
             0%   { transform: translate(0, 0) scale(1); }
-            50%  { transform: translate(28px, -24px) scale(1.12); }
-            100% { transform: translate(-18px, 20px) scale(0.95); }
+            50%  { transform: translate(30px, -24px) scale(1.1); }
+            100% { transform: translate(-22px, 20px) scale(0.94); }
         }
 
-        /* Particle Constellation Canvas */
-        #heroParticles {
-            position: absolute;
+        /* Full-Screen Constellation Canvas */
+        #bgParticles {
+            position: fixed;
             inset: 0;
             width: 100%;
             height: 100%;
@@ -114,404 +114,314 @@
             z-index: 1;
         }
 
-        /* Top Brand Bar */
-        .hero-header {
-            position: relative;
-            z-index: 2;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 1rem;
-        }
-
-        .hero-brand {
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .hero-brand-icon {
-            width: 42px;
-            height: 42px;
-            border-radius: 12px;
-            background: rgba(56, 189, 248, 0.14);
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.35rem;
-            color: #e0f2fe;
-            box-shadow: 0 0 22px rgba(56, 189, 248, 0.28);
-        }
-
-        .hero-brand-name {
-            font-size: 1.32rem;
-            font-weight: 800;
-            letter-spacing: 1.2px;
-            line-height: 1;
-        }
-
-        .live-status {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            font-size: 0.74rem;
-            font-weight: 600;
-            color: #bae6fd;
-            background: rgba(15, 23, 42, 0.48);
-            border: 1px solid rgba(56, 189, 248, 0.3);
-            padding: 6px 12px;
-            border-radius: 999px;
-            backdrop-filter: blur(8px);
-        }
-
-        .live-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: #38bdf8;
-            box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.8);
-            animation: dotPulse 2s infinite;
-        }
-
-        @keyframes dotPulse {
-            0%   { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.75); }
-            70%  { box-shadow: 0 0 0 9px rgba(56, 189, 248, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
-        }
-
-        /* Center Isometric Futuristic Stage */
-        .hero-center {
-            position: relative;
-            z-index: 2;
-            margin: auto 0;
-            padding: 1.5rem 0;
-        }
-
-        .iso-stage {
-            position: relative;
-            width: 310px;
-            height: 240px;
-            margin: 0 auto 2rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            perspective: 900px;
-        }
-
-        /* Rotating Holographic Orbit Rings */
-        .holo-ring {
-            position: absolute;
-            border-radius: 50%;
-            border: 1px dashed rgba(56, 189, 248, 0.32);
+        /* Subtle Ambient Isometric Hologram Watermarks in Background */
+        .bg-hologram {
+            position: fixed;
             pointer-events: none;
+            z-index: 1;
+            opacity: 0.14;
+            filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.35));
+            animation: holoFloat 6s ease-in-out infinite;
         }
 
-        .holo-ring-outer {
-            width: 268px;
-            height: 268px;
-            transform: rotateX(72deg);
-            animation: spinRing 20s linear infinite;
-            bottom: -82px;
+        .bg-hologram-left {
+            width: 280px;
+            left: 4%;
+            top: 50%;
+            transform: translateY(-50%);
         }
 
-        .holo-ring-inner {
-            width: 190px;
-            height: 190px;
-            border-style: solid;
-            border-color: rgba(56, 189, 248, 0.25) transparent rgba(96, 165, 250, 0.45) transparent;
-            transform: rotateX(72deg);
-            animation: spinRingReverse 12s linear infinite;
-            bottom: -44px;
+        .bg-hologram-right {
+            width: 240px;
+            right: 4%;
+            bottom: 10%;
+            opacity: 0.1;
+            animation-delay: -3s;
         }
 
-        @keyframes spinRing {
-            from { transform: rotateX(72deg) rotateZ(0deg); }
-            to   { transform: rotateX(72deg) rotateZ(360deg); }
+        @keyframes holoFloat {
+            0%, 100% { transform: translateY(-50%) translateY(0px); }
+            50%      { transform: translateY(-50%) translateY(-14px); }
         }
 
-        @keyframes spinRingReverse {
-            from { transform: rotateX(72deg) rotateZ(360deg); }
-            to   { transform: rotateX(72deg) rotateZ(0deg); }
+        .bg-hologram-right {
+            animation-name: holoFloatAlt;
         }
 
-        /* Holographic Base Glow */
-        .holo-glow {
-            position: absolute;
-            width: 210px;
-            height: 55px;
-            bottom: 8px;
-            border-radius: 50%;
-            background: radial-gradient(ellipse at center, rgba(56, 189, 248, 0.45) 0%, transparent 72%);
-            filter: blur(12px);
-            animation: glowBreathe 3.8s ease-in-out infinite;
+        @keyframes holoFloatAlt {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50%      { transform: translateY(-12px) rotate(2deg); }
         }
 
-        @keyframes glowBreathe {
-            0%, 100% { opacity: 0.65; transform: scale(0.95); }
-            50%      { opacity: 1; transform: scale(1.1); }
+        /* Main Auth Shell */
+        @keyframes shellReveal {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
 
-        /* Levitating Isometric SVG */
-        .iso-svg-wrap {
+        .auth-shell {
             position: relative;
             z-index: 2;
-            width: 245px;
-            height: 205px;
-            animation: levitate 4.4s ease-in-out infinite;
-            transition: transform 0.25s ease-out;
-            filter: drop-shadow(0 0 18px rgba(56, 189, 248, 0.35));
+            width: 100%;
+            max-width: 432px;
+            animation: shellReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
         }
 
-        @keyframes levitate {
-            0%, 100% { transform: translateY(0px); }
-            50%      { transform: translateY(-13px); }
+        /* Brand Header Floating Above Glass */
+        .brand-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 1.5rem;
         }
 
-        /* Animated Neon Flow Strokes */
-        .neon-flow {
-            stroke-dasharray: 280;
-            stroke-dashoffset: 0;
-            animation: energyTrace 6s linear infinite;
+        .brand-emblem {
+            position: relative;
+            width: 58px;
+            height: 58px;
+            border-radius: 16px;
+            background: linear-gradient(145deg, rgba(56, 189, 248, 0.2), rgba(37, 99, 235, 0.14));
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            backdrop-filter: blur(14px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #e0f2fe;
+            margin-bottom: 0.85rem;
+            overflow: hidden;
+            box-shadow:
+                0 0 28px rgba(56, 189, 248, 0.22),
+                inset 0 1px 0 rgba(255, 255, 255, 0.25);
+            animation: emblemLevitate 4.2s ease-in-out infinite;
         }
 
-        @keyframes energyTrace {
-            0%   { stroke-dashoffset: 560; }
-            100% { stroke-dashoffset: 0; }
-        }
-
-        /* Document Stack Staggered Breathing */
-        .doc-sheet-1 { animation: sheetFloat 3.6s ease-in-out infinite; }
-        .doc-sheet-2 { animation: sheetFloat 3.6s ease-in-out 0.35s infinite; }
-        .doc-sheet-3 { animation: sheetFloat 3.6s ease-in-out 0.7s infinite; }
-
-        @keyframes sheetFloat {
-            0%, 100% { transform: translateY(0); }
-            50%      { transform: translateY(-4px); }
-        }
-
-        /* Laser Scan Beam Sweeping Across Isometric Stage */
-        .scan-beam {
+        .brand-emblem::after {
+            content: '';
             position: absolute;
             left: 12%;
             right: 12%;
             height: 2px;
             background: linear-gradient(90deg, transparent, #38bdf8, #ffffff, #38bdf8, transparent);
-            box-shadow: 0 0 16px 3px rgba(56, 189, 248, 0.7);
-            z-index: 3;
-            opacity: 0;
-            animation: scanSweep 4.2s ease-in-out infinite;
-            pointer-events: none;
+            box-shadow: 0 0 10px 2px rgba(56, 189, 248, 0.7);
+            animation: miniScan 3.6s ease-in-out infinite;
         }
 
-        @keyframes scanSweep {
-            0%   { top: 18%; opacity: 0; }
-            12%  { opacity: 0.9; }
-            85%  { opacity: 0.9; }
-            100% { top: 82%; opacity: 0; }
-        }
-
-        /* Orbiting Micro Data Badges */
-        .data-chip {
-            position: absolute;
-            padding: 4px 9px;
-            border-radius: 8px;
-            background: rgba(15, 23, 42, 0.72);
-            border: 1px solid rgba(56, 189, 248, 0.4);
-            color: #7dd3fc;
-            font-size: 0.68rem;
-            font-weight: 700;
-            letter-spacing: 0.5px;
-            backdrop-filter: blur(8px);
-            box-shadow: 0 6px 16px rgba(2, 6, 23, 0.45);
-            z-index: 4;
-        }
-
-        .data-chip-1 {
-            top: 12px;
-            right: 4px;
-            animation: chipBob 4.2s ease-in-out infinite;
-        }
-
-        .data-chip-2 {
-            bottom: 36px;
-            left: 0;
-            animation: chipBob 4.8s ease-in-out -1.6s infinite;
-        }
-
-        @keyframes chipBob {
+        @keyframes emblemLevitate {
             0%, 100% { transform: translateY(0); }
-            50%      { transform: translateY(-8px); }
+            50%      { transform: translateY(-6px); }
         }
 
-        /* Headline & Status Pills */
-        .hero-headline {
-            font-size: clamp(1.85rem, 2.7vw, 2.45rem);
+        @keyframes miniScan {
+            0%   { top: 14%; opacity: 0; }
+            20%  { opacity: 0.9; }
+            80%  { opacity: 0.9; }
+            100% { top: 86%; opacity: 0; }
+        }
+
+        .brand-title-row {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-name {
+            font-size: 1.45rem;
             font-weight: 800;
-            line-height: 1.2;
-            letter-spacing: -0.6px;
-            margin-bottom: 0.9rem;
-        }
-
-        .hero-headline .accent-gradient {
-            background: linear-gradient(90deg, #ffffff 0%, #7dd3fc 50%, #38bdf8 100%);
+            letter-spacing: 1.6px;
+            background: linear-gradient(90deg, #ffffff 0%, #bae6fd 50%, #38bdf8 100%);
             background-size: 200% auto;
             -webkit-background-clip: text;
             background-clip: text;
             color: transparent;
-            animation: textShimmer 5s linear infinite;
+            animation: textFlow 6s linear infinite;
         }
 
-        @keyframes textShimmer {
+        @keyframes textFlow {
             0%   { background-position: 0% center; }
             100% { background-position: 200% center; }
         }
 
-        .hero-desc {
-            font-size: 0.92rem;
-            color: rgba(226, 232, 240, 0.78);
-            line-height: 1.6;
-            max-width: 470px;
-            margin-bottom: 1.5rem;
-        }
-
-        .status-pills {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-        }
-
-        .status-pill {
+        .brand-pill {
             display: inline-flex;
             align-items: center;
-            gap: 7px;
-            padding: 7px 15px;
-            border-radius: 999px;
-            font-size: 0.8rem;
+            gap: 6px;
+            font-size: 0.7rem;
             font-weight: 600;
-            color: #e0f2fe;
-            background: rgba(56, 189, 248, 0.1);
-            border: 1px solid rgba(56, 189, 248, 0.28);
+            color: #bae6fd;
+            background: rgba(56, 189, 248, 0.12);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 4px 10px;
+            border-radius: 999px;
             backdrop-filter: blur(8px);
-            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        background-color 0.25s ease,
-                        border-color 0.25s ease,
-                        box-shadow 0.25s ease;
         }
 
-        .status-pill:hover {
-            transform: translateY(-3px);
-            background: rgba(56, 189, 248, 0.2);
-            border-color: rgba(125, 211, 252, 0.65);
-            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.22);
+        .live-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #38bdf8;
+            animation: dotPulse 2s infinite;
         }
 
-        .status-pill i {
-            color: #38bdf8;
-            font-size: 0.85rem;
+        @keyframes dotPulse {
+            0%   { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0.8); }
+            70%  { box-shadow: 0 0 0 8px rgba(56, 189, 248, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(56, 189, 248, 0); }
         }
 
-        .hero-footer {
-            position: relative;
-            z-index: 2;
-            font-size: 0.78rem;
-            color: rgba(148, 163, 184, 0.85);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            border-top: 1px solid rgba(255, 255, 255, 0.08);
-            padding-top: 1rem;
+        .brand-sub {
+            font-size: 0.82rem;
+            color: rgba(203, 213, 225, 0.78);
+            margin-top: 4px;
         }
 
         /* =========================================================
-           RIGHT PANEL — SPACIOUS CLEAN WHITE LOGIN FORM
+           SEAMLESS BLENDED GLASS CARD
            ========================================================= */
-        .form-panel {
-            background: #ffffff;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 3rem 2.5rem;
+        .glass-card {
             position: relative;
+            border-radius: 24px;
+            padding: 2.15rem 2rem 1.85rem;
+            background: linear-gradient(155deg, rgba(15, 29, 68, 0.44) 0%, rgba(7, 15, 38, 0.3) 100%);
+            backdrop-filter: blur(22px) saturate(145%);
+            -webkit-backdrop-filter: blur(22px) saturate(145%);
+            border: 1px solid rgba(125, 211, 252, 0.18);
+            box-shadow:
+                0 28px 65px rgba(2, 6, 23, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.16),
+                inset 0 0 40px rgba(56, 189, 248, 0.05);
+            overflow: hidden;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
         }
 
-        .form-box {
-            width: 100%;
-            max-width: 400px;
-            animation: formEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        .glass-card:hover {
+            border-color: rgba(125, 211, 252, 0.3);
+            box-shadow:
+                0 30px 70px rgba(2, 6, 23, 0.6),
+                0 0 35px rgba(56, 189, 248, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.22);
         }
 
-        @keyframes formEnter {
-            from {
-                opacity: 0;
-                transform: translateX(18px);
-            }
-            to {
-                opacity: 1;
-                transform: translateX(0);
-            }
+        /* Subtle Gliding Neon Filament on Top Rim */
+        .glass-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -40%;
+            width: 55%;
+            height: 1.5px;
+            background: linear-gradient(90deg, transparent, #38bdf8, #e0f2fe, #38bdf8, transparent);
+            animation: rimGlide 6s ease-in-out infinite;
+            pointer-events: none;
         }
 
-        .mobile-hero {
-            display: none;
-            width: 100%;
-            background: linear-gradient(135deg, #07122e 0%, #0e2a70 100%);
+        @keyframes rimGlide {
+            0%   { left: -55%; opacity: 0.2; }
+            50%  { opacity: 1; }
+            100% { left: 115%; opacity: 0.2; }
+        }
+
+        /* Interactive Cursor Glass Spotlight */
+        .glass-spotlight {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 0%), rgba(56, 189, 248, 0.12), transparent 65%);
+            opacity: 0;
+            transition: opacity 0.35s ease;
+            pointer-events: none;
+        }
+
+        .glass-card:hover .glass-spotlight {
+            opacity: 1;
+        }
+
+        .glass-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .card-heading {
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .card-heading h1 {
+            font-size: 1.38rem;
+            font-weight: 700;
             color: #ffffff;
-            padding: 1.35rem 1.5rem;
-            align-items: center;
-            justify-content: space-between;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.3rem;
         }
 
-        .form-title {
-            font-size: 1.85rem;
-            font-weight: 800;
-            color: #0b1530;
-            letter-spacing: -0.5px;
-            margin-bottom: 0.4rem;
+        .card-heading p {
+            font-size: 0.84rem;
+            color: rgba(203, 213, 225, 0.78);
+            margin: 0;
         }
 
-        .form-subtitle {
-            font-size: 0.9rem;
-            color: #64748b;
-            margin-bottom: 2rem;
-        }
-
+        /* Glass Alerts */
         .auth-alert {
             border-radius: 12px;
-            padding: 0.85rem 1rem;
-            margin-bottom: 1.35rem;
-            font-size: 0.85rem;
+            padding: 0.8rem 0.95rem;
+            margin-bottom: 1.25rem;
+            font-size: 0.835rem;
             display: flex;
             align-items: flex-start;
-            gap: 10px;
+            gap: 9px;
             line-height: 1.45;
+            backdrop-filter: blur(8px);
         }
 
         .auth-alert-danger {
-            background: #fef2f2;
-            border: 1px solid #fecaca;
-            color: #991b1b;
+            background: rgba(220, 38, 38, 0.16);
+            border: 1px solid rgba(248, 113, 113, 0.35);
+            color: #fecaca;
         }
 
         .auth-alert-success {
-            background: #f0fdf4;
-            border: 1px solid #bbf7d0;
-            color: #166534;
+            background: rgba(22, 163, 74, 0.16);
+            border: 1px solid rgba(74, 222, 128, 0.35);
+            color: #bbf7d0;
         }
 
+        /* Recessed Translucent Inputs */
         .field-group {
-            margin-bottom: 1.25rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .field-label-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 0.42rem;
         }
 
         .field-label {
-            display: block;
-            font-size: 0.84rem;
+            font-size: 0.82rem;
             font-weight: 600;
-            color: #1e293b;
-            margin-bottom: 0.45rem;
+            color: #e2e8f0;
+            margin: 0;
+        }
+
+        .forgot-link {
+            font-size: 0.79rem;
+            font-weight: 600;
+            color: #7dd3fc;
+            text-decoration: none;
+            transition: color 0.2s ease;
+        }
+
+        .forgot-link:hover {
+            color: #e0f2fe;
+            text-decoration: underline;
         }
 
         .input-wrap {
@@ -520,50 +430,74 @@
             align-items: center;
         }
 
-        .input-wrap .form-control {
-            height: 48px;
-            border: 1.5px solid #e2e8f0;
-            border-radius: 12px;
-            padding: 0.65rem 1rem;
-            font-size: 0.92rem;
-            color: #0f172a;
-            background: #f8fafc;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+        .input-wrap .input-icon {
+            position: absolute;
+            left: 14px;
+            color: rgba(148, 163, 184, 0.75);
+            font-size: 1rem;
+            pointer-events: none;
+            transition: color 0.2s ease;
         }
 
-        .input-wrap .form-control.has-toggle {
-            padding-right: 2.9rem;
+        .input-wrap .form-control {
+            height: 46px;
+            background: rgba(3, 10, 28, 0.42);
+            border: 1px solid rgba(148, 163, 184, 0.22);
+            border-radius: 12px;
+            padding: 0.6rem 2.8rem 0.6rem 2.65rem;
+            font-size: 0.9rem;
+            color: #f8fafc;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
         }
 
         .input-wrap .form-control::placeholder {
-            color: #94a3b8;
+            color: rgba(148, 163, 184, 0.6);
         }
 
         .input-wrap .form-control:hover:not(:focus) {
-            border-color: #cbd5e1;
-            background: #ffffff;
+            border-color: rgba(125, 211, 252, 0.35);
+            background: rgba(5, 14, 38, 0.52);
         }
 
         .input-wrap .form-control:focus {
-            background: #ffffff;
-            border-color: #2563eb;
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+            background: rgba(5, 15, 42, 0.62);
+            border-color: #38bdf8;
+            color: #ffffff;
+            box-shadow: 0 0 0 3.5px rgba(56, 189, 248, 0.18), 0 0 18px rgba(56, 189, 248, 0.12);
+        }
+
+        .input-wrap:focus-within .input-icon {
+            color: #38bdf8;
         }
 
         .input-wrap .form-control.is-invalid {
-            border-color: #dc2626;
-            background: #fef2f2;
+            border-color: rgba(248, 113, 113, 0.7);
+            background: rgba(127, 29, 29, 0.25);
+        }
+
+        /* Keep dark glass look when browser autofills credentials */
+        .input-wrap .form-control:-webkit-autofill,
+        .input-wrap .form-control:-webkit-autofill:hover,
+        .input-wrap .form-control:-webkit-autofill:focus {
+            -webkit-text-fill-color: #f8fafc;
+            -webkit-box-shadow: 0 0 0 1000px #071433 inset;
+            transition: background-color 5000s ease-in-out 0s;
+        }
+
+        .invalid-feedback {
+            color: #fca5a5;
+            font-size: 0.79rem;
         }
 
         .password-toggle {
             position: absolute;
             right: 10px;
-            width: 34px;
-            height: 34px;
+            width: 32px;
+            height: 32px;
             border: none;
             background: transparent;
             border-radius: 8px;
-            color: #64748b;
+            color: rgba(148, 163, 184, 0.8);
             display: inline-flex;
             align-items: center;
             justify-content: center;
@@ -572,60 +506,48 @@
         }
 
         .password-toggle:hover {
-            color: #2563eb;
-            background: rgba(37, 99, 235, 0.08);
+            color: #7dd3fc;
+            background: rgba(56, 189, 248, 0.12);
         }
 
         .remember-row {
+            margin: 0.95rem 0 1.45rem;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            margin: 1rem 0 1.65rem;
-            font-size: 0.86rem;
         }
 
         .form-check-input {
-            width: 17px;
-            height: 17px;
-            border-radius: 5px;
-            border-color: #cbd5e1;
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+            background-color: rgba(3, 10, 28, 0.5);
+            border-color: rgba(148, 163, 184, 0.4);
             cursor: pointer;
             margin-top: 0;
         }
 
         .form-check-input:checked {
             background-color: #2563eb;
-            border-color: #2563eb;
+            border-color: #38bdf8;
         }
 
         .form-check-label {
-            color: #334155;
+            font-size: 0.83rem;
+            color: rgba(203, 213, 225, 0.85);
             margin-left: 6px;
             cursor: pointer;
         }
 
-        .forgot-link {
-            color: #2563eb;
-            font-weight: 600;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .forgot-link:hover {
-            color: #1d4ed8;
-            text-decoration: underline;
-        }
-
-        /* Futuristic Pill Submit Button (matching Option 1) */
+        /* Futuristic Glowing Submit Button */
         .btn-masuk {
             width: 100%;
-            height: 50px;
-            border: none;
+            height: 48px;
+            border: 1px solid rgba(125, 211, 252, 0.35);
             border-radius: 999px;
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 60%, #0284c7 100%);
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 55%, #0284c7 100%);
             background-size: 180% 100%;
             color: #ffffff;
-            font-size: 0.96rem;
+            font-size: 0.94rem;
             font-weight: 700;
             display: inline-flex;
             align-items: center;
@@ -633,9 +555,11 @@
             gap: 8px;
             position: relative;
             overflow: hidden;
-            box-shadow: 0 10px 26px -4px rgba(37, 99, 235, 0.45);
-            transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        box-shadow 0.26s ease,
+            box-shadow:
+                0 10px 26px -4px rgba(37, 99, 235, 0.52),
+                0 0 20px rgba(56, 189, 248, 0.2);
+            transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        box-shadow 0.25s ease,
                         background-position 0.4s ease;
         }
 
@@ -646,22 +570,24 @@
             left: -130%;
             width: 60%;
             height: 100%;
-            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.34), transparent);
+            background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.36), transparent);
             transform: skewX(-22deg);
             animation: btnAutoSheen 4.5s ease-in-out infinite;
             pointer-events: none;
         }
 
         @keyframes btnAutoSheen {
-            0%, 65% { left: -130%; }
+            0%, 62% { left: -130%; }
             100%    { left: 150%; }
         }
 
         .btn-masuk:hover {
             color: #ffffff;
             background-position: 100% 0;
-            transform: translateY(-2.5px) scale(1.01);
-            box-shadow: 0 16px 32px -4px rgba(37, 99, 235, 0.55);
+            transform: translateY(-2px) scale(1.01);
+            box-shadow:
+                0 14px 32px -4px rgba(37, 99, 235, 0.62),
+                0 0 28px rgba(56, 189, 248, 0.35);
         }
 
         .btn-masuk:active {
@@ -700,74 +626,64 @@
             to { transform: rotate(360deg); }
         }
 
-        .form-note {
-            margin-top: 1.75rem;
-            text-align: center;
-            font-size: 0.78rem;
-            color: #94a3b8;
+        /* Integrated Status Strip Inside Glass */
+        .glass-meta {
+            margin-top: 1.4rem;
+            padding-top: 1.1rem;
+            border-top: 1px solid rgba(148, 163, 184, 0.14);
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
+            flex-wrap: wrap;
+            gap: 10px;
+            font-size: 0.75rem;
+            color: rgba(186, 230, 253, 0.78);
         }
 
-        .form-note i {
-            color: #2563eb;
+        .glass-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
-        .mobile-footer {
-            display: none;
-            margin-top: 2rem;
+        .glass-meta i {
+            color: #38bdf8;
+        }
+
+        .auth-footer {
+            margin-top: 1.45rem;
             text-align: center;
-            font-size: 0.76rem;
-            color: #94a3b8;
+            font-size: 0.77rem;
+            color: rgba(148, 163, 184, 0.75);
         }
 
-        /* Responsive */
-        @media (max-width: 960px) {
-            .split-layout {
-                grid-template-columns: 1fr;
-                grid-template-rows: auto 1fr;
-            }
-
-            .hero-panel {
+        @media (max-width: 992px) {
+            .bg-hologram {
                 display: none;
             }
+        }
 
-            .mobile-hero {
-                display: flex;
-            }
-
-            .form-panel {
-                padding: 2.25rem 1.5rem;
-            }
-
-            .mobile-footer {
-                display: block;
+        @media (max-width: 480px) {
+            .glass-card {
+                padding: 1.75rem 1.35rem 1.5rem;
+                border-radius: 20px;
             }
         }
 
         @media (prefers-reduced-motion: reduce) {
             .cyber-grid,
             .aurora-orb,
+            .bg-hologram,
+            .auth-shell,
+            .brand-emblem,
+            .brand-emblem::after,
+            .brand-name,
             .live-dot,
-            .holo-ring-outer,
-            .holo-ring-inner,
-            .holo-glow,
-            .iso-svg-wrap,
-            .neon-flow,
-            .doc-sheet-1,
-            .doc-sheet-2,
-            .doc-sheet-3,
-            .scan-beam,
-            .data-chip-1,
-            .data-chip-2,
-            .hero-headline .accent-gradient,
-            .form-box,
+            .glass-card::before,
             .btn-masuk::before {
                 animation: none !important;
             }
-            .status-pill,
+            .glass-card,
             .btn-masuk,
             .btn-masuk .btn-arrow {
                 transition: none !important;
@@ -776,136 +692,52 @@
     </style>
 </head>
 <body>
-    <div class="split-layout">
-        <!-- Mobile Top Banner -->
-        <div class="mobile-hero">
-            <div class="hero-brand">
-                <div class="hero-brand-icon" style="width:36px;height:36px;font-size:1.1rem;">
-                    <i class="bi bi-folder2-open"></i>
-                </div>
-                <span class="hero-brand-name" style="font-size:1.1rem;">ARSIPARIS</span>
+    <!-- Futuristic Unified Background -->
+    <div class="cyber-grid" aria-hidden="true"></div>
+    <div class="aurora-orb aurora-orb-1" aria-hidden="true"></div>
+    <div class="aurora-orb aurora-orb-2" aria-hidden="true"></div>
+    <div class="aurora-orb aurora-orb-3" aria-hidden="true"></div>
+    <canvas id="bgParticles" aria-hidden="true"></canvas>
+
+    <!-- Subtle Ambient Hologram Archive Wireframes -->
+    <svg class="bg-hologram bg-hologram-left" viewBox="0 0 280 230" fill="none" aria-hidden="true">
+        <path d="M52 68 L84 48 L112 52 L176 15 C180 13 185 15 185 20 L185 112 L52 184 Z" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/>
+        <path d="M52 88 L90 66 L108 69 L196 20 C201 18 205 22 203 28 L178 122 L62 188 Z" stroke="#7dd3fc" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M120 156 L186 118 L242 148 L176 186 Z" stroke="#38bdf8" stroke-opacity="0.6" stroke-width="1.4"/>
+        <path d="M120 144 L186 106 L242 136 L176 174 Z" stroke="#7dd3fc" stroke-opacity="0.8" stroke-width="1.5"/>
+        <path d="M120 132 L186 94 L242 124 L176 162 Z" stroke="#e0f2fe" stroke-width="1.8"/>
+    </svg>
+
+    <svg class="bg-hologram bg-hologram-right" viewBox="0 0 220 220" fill="none" aria-hidden="true">
+        <circle cx="110" cy="110" r="88" stroke="#38bdf8" stroke-dasharray="6 8" stroke-width="1.4"/>
+        <circle cx="110" cy="110" r="60" stroke="#7dd3fc" stroke-opacity="0.6" stroke-width="1.2"/>
+        <path d="M84 90 H136 M84 110 H128 M84 130 H118" stroke="#e0f2fe" stroke-width="2" stroke-linecap="round"/>
+    </svg>
+
+    <!-- Centered Seamless Glass Login -->
+    <div class="auth-shell">
+        <div class="brand-header">
+            <div class="brand-emblem">
+                <i class="bi bi-folder2-open"></i>
             </div>
-            <span class="live-status"><span class="live-dot"></span> Online</span>
-        </div>
-
-        <!-- LEFT 50% — FUTURISTIC NAVY EDITORIAL PANEL -->
-        <section class="hero-panel" id="heroPanel">
-            <div class="cyber-grid" aria-hidden="true"></div>
-            <div class="aurora-orb aurora-orb-1" aria-hidden="true"></div>
-            <div class="aurora-orb aurora-orb-2" aria-hidden="true"></div>
-            <canvas id="heroParticles" aria-hidden="true"></canvas>
-
-            <div class="hero-header">
-                <div class="hero-brand">
-                    <div class="hero-brand-icon">
-                        <i class="bi bi-folder2-open"></i>
-                    </div>
-                    <span class="hero-brand-name">{{ strtoupper(config('app.name', 'ARSIPARIS')) }}</span>
-                </div>
-                <span class="live-status">
+            <div class="brand-title-row">
+                <span class="brand-name">{{ strtoupper(config('app.name', 'ARSIPARIS')) }}</span>
+                <span class="brand-pill">
                     <span class="live-dot"></span>
-                    Sistem Arsip Digital
+                    ANRI / SRIKANDI
                 </span>
             </div>
+            <div class="brand-sub">Portal Kearsipan &amp; Persuratan Digital</div>
+        </div>
 
-            <div class="hero-center">
-                <!-- Futuristic Animated Isometric Archive SVG -->
-                <div class="iso-stage" id="isoStage">
-                    <div class="holo-ring holo-ring-outer" aria-hidden="true"></div>
-                    <div class="holo-ring holo-ring-inner" aria-hidden="true"></div>
-                    <div class="holo-glow" aria-hidden="true"></div>
-                    <div class="scan-beam" aria-hidden="true"></div>
+        <div class="glass-card" id="glassCard">
+            <div class="glass-spotlight" aria-hidden="true"></div>
 
-                    <span class="data-chip data-chip-1"><i class="bi bi-shield-lock-fill me-1"></i>AES-256</span>
-                    <span class="data-chip data-chip-2"><i class="bi bi-check2-circle me-1"></i>JRA SYNC</span>
-
-                    <div class="iso-svg-wrap" id="isoSvgWrap">
-                        <svg viewBox="0 0 280 230" fill="none" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" role="img" aria-label="Ilustrasi Arsip Digital Futuristis">
-                            <defs>
-                                <linearGradient id="cyanGlow" x1="0" y1="0" x2="280" y2="230" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#7dd3fc"/>
-                                    <stop offset="50%" stop-color="#38bdf8"/>
-                                    <stop offset="100%" stop-color="#2563eb"/>
-                                </linearGradient>
-                                <linearGradient id="folderFill" x1="40" y1="25" x2="175" y2="175" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
-                                    <stop offset="100%" stop-color="#0f172a" stop-opacity="0.55"/>
-                                </linearGradient>
-                                <linearGradient id="paperFill" x1="120" y1="100" x2="245" y2="195" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#ffffff" stop-opacity="0.16"/>
-                                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.06"/>
-                                </linearGradient>
-                            </defs>
-
-                            <!-- Back Folder Plate -->
-                            <path d="M52 68 L84 48 L112 52 L176 15 C180 13 185 15 185 20 L185 112 L52 184 Z"
-                                  fill="url(#folderFill)" stroke="url(#cyanGlow)" stroke-width="2" stroke-linejoin="round"/>
-
-                            <!-- Inner Glowing File Divider -->
-                            <path d="M64 82 L174 20 L174 108 L64 172 Z"
-                                  fill="rgba(56,189,248,0.08)" stroke="#7dd3fc" stroke-opacity="0.55" stroke-width="1.4" stroke-linejoin="round"/>
-
-                            <!-- Front Open Isometric Folder Flap -->
-                            <path class="neon-flow" d="M52 88 L90 66 L108 69 L196 20 C201 18 205 22 203 28 L178 122 L62 188 C56 191 52 187 52 181 Z"
-                                  fill="rgba(14, 42, 112, 0.55)" stroke="url(#cyanGlow)" stroke-width="2.2" stroke-linejoin="round"/>
-
-                            <!-- Stacked Isometric Document Sheets (Breathing Animation) -->
-                            <g class="doc-sheet-3">
-                                <path d="M120 156 L186 118 L242 148 L176 186 Z"
-                                      fill="url(#paperFill)" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.6" stroke-linejoin="round"/>
-                            </g>
-                            <g class="doc-sheet-2">
-                                <path d="M120 144 L186 106 L242 136 L176 174 Z"
-                                      fill="url(#paperFill)" stroke="#7dd3fc" stroke-opacity="0.75" stroke-width="1.7" stroke-linejoin="round"/>
-                            </g>
-                            <g class="doc-sheet-1">
-                                <path d="M120 132 L186 94 L242 124 L176 162 Z"
-                                      fill="rgba(15, 23, 42, 0.72)" stroke="#e0f2fe" stroke-width="2" stroke-linejoin="round"/>
-                                <!-- Corner Fold -->
-                                <path d="M222 113 L222 127 L242 124" stroke="#7dd3fc" stroke-width="1.5" stroke-linejoin="round"/>
-                                <!-- Neon Text Lines on Top Document -->
-                                <line x1="146" y1="132" x2="188" y2="108" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
-                                <line x1="156" y1="139" x2="206" y2="111" stroke="#e0f2fe" stroke-opacity="0.85" stroke-width="1.8" stroke-linecap="round"/>
-                                <line x1="166" y1="146" x2="212" y2="120" stroke="#7dd3fc" stroke-opacity="0.7" stroke-width="1.8" stroke-linecap="round"/>
-                                <line x1="175" y1="152" x2="203" y2="136" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="1.8" stroke-linecap="round"/>
-                            </g>
-
-                            <!-- Glowing Cyber Nodes -->
-                            <circle cx="185" cy="20" r="3.5" fill="#e0f2fe"/>
-                            <circle cx="52" cy="184" r="3.5" fill="#38bdf8"/>
-                            <circle cx="242" cy="124" r="3.5" fill="#7dd3fc"/>
-                        </svg>
-                    </div>
+            <div class="glass-content">
+                <div class="card-heading">
+                    <h1>Masuk ke {{ config('app.name', 'Arsiparis') }}</h1>
+                    <p>Kelola arsip &amp; persuratan lebih cepat, aman, dan terstruktur.</p>
                 </div>
-
-                <h1 class="hero-headline">
-                    Kelola Arsip &amp; Persuratan<br>
-                    <span class="accent-gradient">Lebih Terstruktur</span>
-                </h1>
-
-                <p class="hero-desc">
-                    Sistem informasi kearsipan modern dengan klasifikasi berjenjang, Jadwal Retensi Arsip (JRA), verifikasi surat keluar, dan penyimpanan berkas privat.
-                </p>
-
-                <div class="status-pills">
-                    <span class="status-pill"><i class="bi bi-diagram-2-fill"></i> Terstruktur</span>
-                    <span class="status-pill"><i class="bi bi-shield-lock-fill"></i> Terenkripsi</span>
-                    <span class="status-pill"><i class="bi bi-lightning-charge-fill"></i> Real-time</span>
-                    <span class="status-pill"><i class="bi bi-patch-check-fill"></i> ANRI / SRIKANDI</span>
-                </div>
-            </div>
-
-            <div class="hero-footer">
-                <span>&copy; {{ date('Y') }} {{ config('app.name', 'Arsiparis') }}</span>
-                <span>Developed by: Izra Rafif Rabbani | 231011401731</span>
-            </div>
-        </section>
-
-        <!-- RIGHT 50% — CLEAN WHITE LOGIN FORM -->
-        <section class="form-panel">
-            <div class="form-box">
-                <h2 class="form-title">Masuk ke {{ config('app.name', 'Arsiparis') }}</h2>
-                <p class="form-subtitle">Silakan masukkan kredensial akun Anda untuk melanjutkan.</p>
 
                 @if(session('status'))
                     <div class="auth-alert auth-alert-success">
@@ -929,8 +761,11 @@
                     @csrf
 
                     <div class="field-group">
-                        <label for="email" class="field-label">Email</label>
+                        <div class="field-label-row">
+                            <label for="email" class="field-label">Email</label>
+                        </div>
                         <div class="input-wrap">
+                            <i class="bi bi-envelope input-icon"></i>
                             <input
                                 type="email"
                                 id="email"
@@ -948,16 +783,22 @@
                     </div>
 
                     <div class="field-group">
-                        <label for="password" class="field-label">Kata Sandi</label>
+                        <div class="field-label-row">
+                            <label for="password" class="field-label">Kata Sandi</label>
+                            @if (Route::has('password.request'))
+                                <a href="{{ route('password.request') }}" class="forgot-link">Lupa kata sandi?</a>
+                            @endif
+                        </div>
                         <div class="input-wrap">
+                            <i class="bi bi-lock input-icon"></i>
                             <input
                                 type="password"
                                 id="password"
                                 name="password"
-                                class="form-control has-toggle @error('password') is-invalid @enderror"
+                                class="form-control @error('password') is-invalid @enderror"
                                 required
                                 autocomplete="current-password"
-                                placeholder="••••••••••">
+                                placeholder="Masukkan kata sandi">
                             <button type="button" class="password-toggle" id="togglePassword" aria-label="Tampilkan atau sembunyikan kata sandi">
                                 <i class="bi bi-eye"></i>
                             </button>
@@ -976,34 +817,30 @@
                                 name="remember"
                                 {{ old('remember') ? 'checked' : '' }}>
                             <label class="form-check-label" for="remember_me">
-                                Ingat saya
+                                Ingat saya di perangkat ini
                             </label>
                         </div>
-                        @if (Route::has('password.request'))
-                            <a href="{{ route('password.request') }}" class="forgot-link">
-                                Lupa kata sandi?
-                            </a>
-                        @endif
                     </div>
 
                     <button type="submit" class="btn btn-masuk">
                         <span class="btn-content d-inline-flex align-items-center gap-2">
-                            <span>Masuk</span>
+                            <span>Masuk ke Sistem</span>
                             <i class="bi bi-arrow-right btn-arrow"></i>
                         </span>
                     </button>
                 </form>
 
-                <div class="form-note">
-                    <i class="bi bi-shield-check"></i>
-                    <span>Akses terbatas &bull; Akun dikelola oleh Administrator</span>
-                </div>
-
-                <div class="mobile-footer">
-                    &copy; {{ date('Y') }} {{ config('app.name', 'Arsiparis') }} &bull; Developed by: Izra Rafif Rabbani | 231011401731
+                <div class="glass-meta">
+                    <span><i class="bi bi-diagram-2-fill"></i> Terstruktur</span>
+                    <span><i class="bi bi-shield-lock-fill"></i> Terenkripsi</span>
+                    <span><i class="bi bi-lightning-charge-fill"></i> Real-time</span>
                 </div>
             </div>
-        </section>
+        </div>
+
+        <div class="auth-footer">
+            &copy; {{ date('Y') }} {{ config('app.name', 'Arsiparis') }} &bull; Developed by: Izra Rafif Rabbani | 231011401731
+        </div>
     </div>
 
     <script>
@@ -1019,20 +856,28 @@
             toggleIcon.classList.toggle('bi-eye-slash', isPassword);
         });
 
-        // Submit loading spinner
+        // Submit loading state
         const loginForm = document.getElementById('loginForm');
         const submitBtn = loginForm.querySelector('.btn-masuk');
         loginForm.addEventListener('submit', function() {
             submitBtn.classList.add('loading');
         });
 
-        // Futuristic Constellation Particles + Subtle 3D Tilt on Left Panel
+        // Interactive cursor spotlight on glass surface
+        const glassCard = document.getElementById('glassCard');
         const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        const heroPanel = document.getElementById('heroPanel');
-        const canvas = document.getElementById('heroParticles');
-        const isoSvgWrap = document.getElementById('isoSvgWrap');
 
-        if (!prefersReducedMotion && heroPanel && canvas) {
+        if (!prefersReducedMotion && glassCard) {
+            glassCard.addEventListener('mousemove', (e) => {
+                const rect = glassCard.getBoundingClientRect();
+                glassCard.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+                glassCard.style.setProperty('--my', `${e.clientY - rect.top}px`);
+            });
+        }
+
+        // Full-screen interactive futuristic constellation particles
+        const canvas = document.getElementById('bgParticles');
+        if (!prefersReducedMotion && canvas) {
             const ctx = canvas.getContext('2d');
             let width = 0;
             let height = 0;
@@ -1040,92 +885,76 @@
             const pointer = { x: -999, y: -999 };
 
             function resizeCanvas() {
-                width = heroPanel.clientWidth;
-                height = heroPanel.clientHeight;
-                if (!width || !height) return;
+                width = window.innerWidth;
+                height = window.innerHeight;
                 canvas.width = width;
                 canvas.height = height;
-                const count = Math.min(44, Math.max(20, Math.floor((width * height) / 14000)));
+                const count = Math.min(60, Math.max(24, Math.floor((width * height) / 22000)));
                 particles = Array.from({ length: count }, () => ({
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    vx: (Math.random() - 0.5) * 0.55,
-                    vy: (Math.random() - 0.5) * 0.55,
-                    r: Math.random() * 1.8 + 1.1
+                    vx: (Math.random() - 0.5) * 0.45,
+                    vy: (Math.random() - 0.5) * 0.45,
+                    r: Math.random() * 1.7 + 1
                 }));
             }
 
-            heroPanel.addEventListener('mousemove', (e) => {
-                const rect = heroPanel.getBoundingClientRect();
-                pointer.x = e.clientX - rect.left;
-                pointer.y = e.clientY - rect.top;
-
-                if (isoSvgWrap) {
-                    const rx = ((pointer.y / rect.height) - 0.5) * -12;
-                    const ry = ((pointer.x / rect.width) - 0.5) * 14;
-                    isoSvgWrap.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
-                }
+            window.addEventListener('mousemove', (e) => {
+                pointer.x = e.clientX;
+                pointer.y = e.clientY;
             });
 
-            heroPanel.addEventListener('mouseleave', () => {
+            window.addEventListener('mouseleave', () => {
                 pointer.x = -999;
                 pointer.y = -999;
-                if (isoSvgWrap) {
-                    isoSvgWrap.style.transform = '';
-                }
             });
 
-            function drawParticles() {
-                if (width && height) {
-                    ctx.clearRect(0, 0, width, height);
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
 
-                    for (let i = 0; i < particles.length; i++) {
-                        const p = particles[i];
-                        p.x += p.vx;
-                        p.y += p.vy;
+                for (let i = 0; i < particles.length; i++) {
+                    const p = particles[i];
+                    p.x += p.vx;
+                    p.y += p.vy;
 
-                        if (p.x < 0 || p.x > width) p.vx *= -1;
-                        if (p.y < 0 || p.y > height) p.vy *= -1;
+                    if (p.x < 0 || p.x > width) p.vx *= -1;
+                    if (p.y < 0 || p.y > height) p.vy *= -1;
 
-                        // Connect nearby particles
-                        for (let j = i + 1; j < particles.length; j++) {
-                            const q = particles[j];
-                            const dx = p.x - q.x;
-                            const dy = p.y - q.y;
-                            const dist = Math.hypot(dx, dy);
-                            if (dist < 120) {
-                                ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 120) * 0.22})`;
-                                ctx.lineWidth = 1;
-                                ctx.beginPath();
-                                ctx.moveTo(p.x, p.y);
-                                ctx.lineTo(q.x, q.y);
-                                ctx.stroke();
-                            }
-                        }
-
-                        // Connect to cursor
-                        const md = Math.hypot(p.x - pointer.x, p.y - pointer.y);
-                        if (md < 145) {
-                            ctx.strokeStyle = `rgba(125, 211, 252, ${(1 - md / 145) * 0.45})`;
-                            ctx.lineWidth = 1.1;
+                    for (let j = i + 1; j < particles.length; j++) {
+                        const q = particles[j];
+                        const dist = Math.hypot(p.x - q.x, p.y - q.y);
+                        if (dist < 130) {
+                            ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - dist / 130) * 0.18})`;
+                            ctx.lineWidth = 1;
                             ctx.beginPath();
                             ctx.moveTo(p.x, p.y);
-                            ctx.lineTo(pointer.x, pointer.y);
+                            ctx.lineTo(q.x, q.y);
                             ctx.stroke();
                         }
-
-                        ctx.fillStyle = 'rgba(125, 211, 252, 0.72)';
-                        ctx.beginPath();
-                        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-                        ctx.fill();
                     }
+
+                    const md = Math.hypot(p.x - pointer.x, p.y - pointer.y);
+                    if (md < 160) {
+                        ctx.strokeStyle = `rgba(125, 211, 252, ${(1 - md / 160) * 0.42})`;
+                        ctx.lineWidth = 1.1;
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(pointer.x, pointer.y);
+                        ctx.stroke();
+                    }
+
+                    ctx.fillStyle = 'rgba(125, 211, 252, 0.72)';
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                    ctx.fill();
                 }
-                requestAnimationFrame(drawParticles);
+
+                requestAnimationFrame(animate);
             }
 
             resizeCanvas();
             window.addEventListener('resize', resizeCanvas);
-            requestAnimationFrame(drawParticles);
+            requestAnimationFrame(animate);
         }
     </script>
 </body>
