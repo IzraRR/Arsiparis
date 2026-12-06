@@ -249,20 +249,6 @@
         </div>
     </div>
 
-    <!-- Developer Credit -->
-    <div class="row mt-4">
-        <div class="col-12">
-            <div class="card border-0 bg-light">
-                <div class="card-body text-center py-3">
-                    <small class="text-muted">
-                        <i class="bi bi-code-slash"></i> 
-                        <strong>Developed by:</strong> 
-                        Izra Rafif Rabbani | 231011401731
-                    </small>
-                </div>
-            </div>
-        </div>
-    </div>
 </div>
 @endsection
 
