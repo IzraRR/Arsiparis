@@ -16,6 +16,7 @@
                 <div class="card-body">
                     <form action="{{ route('admin.pengaturan.update') }}" method="POST">
                         @csrf
+                        @method('PUT')
 
                         <!-- Informasi Aplikasi -->
                         <h6 class="border-bottom pb-2 mb-3">
@@ -25,7 +26,7 @@
                             <div class="col-md-6">
                                 <label class="form-label">Nama Aplikasi</label>
                                 <input type="text" name="settings[nama_aplikasi]" class="form-control" 
-                                       value="{{ $pengaturan['nama_aplikasi']->key_value ?? 'E-Arsip' }}">
+                                       value="{{ $pengaturan['nama_aplikasi']->key_value ?? 'Arsiparis' }}">
                             </div>
                             <div class="col-md-6">
                                 <label class="form-label">Nama Instansi</label>
@@ -125,5 +126,8 @@
     </div>
 </div>
 @endsection
+
+
+
 
 

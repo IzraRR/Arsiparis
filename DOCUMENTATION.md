@@ -74,9 +74,9 @@
 
 1. Buka aplikasi di browser
 2. Login dengan kredensial default:
-   - **Admin:** admin@example.com / password
-   - **Pimpinan:** pimpinan@example.com / password
-   - **Staff:** staff@example.com / password
+   - **Admin:** admin@earsip.com / password
+   - **Pimpinan:** pimpinan@earsip.com / password
+   - **Staff:** staff@earsip.com / password
 3. **PENTING:** Ganti password setelah login pertama!
 
 ### **Input Surat Masuk (Staff/Admin)**
@@ -231,4 +231,7 @@ Jika mengalami masalah, silakan:
 
 **Versi Dokumentasi:** 1.0  
 **Terakhir Update:** 2024
+
+
+
 

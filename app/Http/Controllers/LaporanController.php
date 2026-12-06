@@ -35,12 +35,12 @@ class LaporanController extends Controller
             // Statistik Surat Masuk
             'surat_masuk' => [
                 'total' => SuratMasuk::whereBetween('tanggal_terima', [$startDate, $endDate])->count(),
-                'prioritas_tinggi' => SuratMasuk::whereBetween('tanggal_terima', [$startDate, $endDate])
-                    ->where('prioritas', 'tinggi')->count(),
-                'prioritas_sedang' => SuratMasuk::whereBetween('tanggal_terima', [$startDate, $endDate])
-                    ->where('prioritas', 'sedang')->count(),
-                'prioritas_rendah' => SuratMasuk::whereBetween('tanggal_terima', [$startDate, $endDate])
-                    ->where('prioritas', 'rendah')->count(),
+                'prioritas_segera' => SuratMasuk::whereBetween('tanggal_terima', [$startDate, $endDate])
+                    ->where('prioritas', 'segera')->count(),
+                'prioritas_penting' => SuratMasuk::whereBetween('tanggal_terima', [$startDate, $endDate])
+                    ->where('prioritas', 'penting')->count(),
+                'prioritas_biasa' => SuratMasuk::whereBetween('tanggal_terima', [$startDate, $endDate])
+                    ->where('prioritas', 'biasa')->count(),
                 'by_month' => SuratMasuk::selectRaw('MONTH(tanggal_terima) as bulan, COUNT(*) as total')
                     ->whereBetween('tanggal_terima', [$startDate, $endDate])
                     ->groupBy('bulan')
@@ -110,9 +110,9 @@ class LaporanController extends Controller
 
         $stats = [
             'total' => $data->count(),
-            'prioritas_tinggi' => $data->where('prioritas', 'tinggi')->count(),
-            'prioritas_sedang' => $data->where('prioritas', 'sedang')->count(),
-            'prioritas_rendah' => $data->where('prioritas', 'rendah')->count(),
+            'prioritas_segera' => $data->where('prioritas', 'segera')->count(),
+            'prioritas_penting' => $data->where('prioritas', 'penting')->count(),
+            'prioritas_biasa' => $data->where('prioritas', 'biasa')->count(),
         ];
 
         $pdf = Pdf::loadView('laporan.pdf.surat-masuk', [

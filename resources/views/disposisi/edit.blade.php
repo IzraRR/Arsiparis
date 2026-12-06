@@ -19,7 +19,7 @@
                         @method('PUT')
 
                         <!-- Info Surat (Read Only) -->
-                        <div class="alert alert-info">
+                        <div class="p-3 align-items-center mb-4 bg-light">
                             <h6 class="alert-heading"><i class="bi bi-info-circle"></i> Surat yang Didisposisi</h6>
                             <p class="mb-0">
                                 <strong>No. Agenda:</strong> {{ $disposisi->suratMasuk->nomor_agenda }}<br>

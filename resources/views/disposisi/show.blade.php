@@ -55,11 +55,11 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="text-muted small">Tanggal Surat</label>
-                            <p class="mb-0">{{ $disposisi->suratMasuk->tanggal_surat->format('d F Y') }}</p>
+                            <p class="mb-0">{{ \Carbon\Carbon::parse($disposisi->suratMasuk->tanggal_surat)->translatedFormat('d F Y') }}</p>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="text-muted small">Tanggal Terima</label>
-                            <p class="mb-0">{{ $disposisi->suratMasuk->tanggal_terima->format('d F Y') }}</p>
+                            <p class="mb-0">{{ \Carbon\Carbon::parse($disposisi->suratMasuk->tanggal_terima)->translatedFormat('d F Y') }}</p>
                         </div>
                         <div class="col-md-12 mb-3">
                             <label class="text-muted small">Pengirim</label>
@@ -100,14 +100,14 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="text-muted small">Tanggal Disposisi</label>
-                            <p class="mb-0">{{ $disposisi->tanggal_disposisi->format('d F Y') }}</p>
+                            <p class="mb-0">{{ \Carbon\Carbon::parse($disposisi->tanggal_disposisi)->translatedFormat('d F Y') }}</p>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="text-muted small">Batas Waktu</label>
                             <p class="mb-0">
                                 @if($disposisi->batas_waktu)
                                     <span class="badge bg-danger">
-                                        <i class="bi bi-clock"></i> {{ $disposisi->batas_waktu->format('d F Y') }}
+                                        <i class="bi bi-clock"></i> {{ \Carbon\Carbon::parse($disposisi->batas_waktu)->translatedFormat('d F Y') }}
                                     </span>
                                 @else
                                     <span class="text-muted">Tidak ada batas waktu</span>
@@ -157,11 +157,11 @@
                         @endif
                         <div class="col-md-6 mb-3">
                             <label class="text-muted small">Dibuat Pada</label>
-                            <p class="mb-0">{{ $disposisi->created_at->format('d F Y H:i') }}</p>
+                            <p class="mb-0">{{ \Carbon\Carbon::parse($disposisi->created_at)->translatedFormat('d F Y H:i') }}</p>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="text-muted small">Terakhir Update</label>
-                            <p class="mb-0">{{ $disposisi->updated_at->format('d F Y H:i') }}</p>
+                            <p class="mb-0">{{ \Carbon\Carbon::parse($disposisi->updated_at)->translatedFormat('d F Y H:i') }}</p>
                         </div>
                     </div>
 
@@ -173,7 +173,8 @@
                             $fileSize = $fileExists ? number_format(filesize($filePath) / 1024, 2) : '0';
                         @endphp
                         
-                        <div class="alert {{ $fileExists ? 'alert-success' : 'alert-warning' }} d-flex align-items-center mt-3" role="alert">
+                        <div class="p-3 border border-danger rounded d-flex align-items-center mt-3">
+
                             <i class="bi {{ $fileExists ? 'bi-file-earmark-pdf' : 'bi-exclamation-triangle' }} fs-3 me-3"></i>
                             <div class="flex-grow-1">
                                 <strong>File Lampiran:</strong> {{ $disposisi->file_lampiran }}

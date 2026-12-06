@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>Login - E-Arsip</title>
+    <title>Login - Arsiparis</title>
     
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -392,7 +392,7 @@
             <!-- Left Side - Branding -->
             <div class="login-branding">
                 <i class="bi bi-folder2-open brand-icon"></i>
-                <h1 class="brand-title">E-Arsip</h1>
+                <h1 class="brand-title">Arsiparis</h1>
                 <p class="brand-subtitle">Sistem Manajemen Arsip Elektronik</p>
                 <ul class="brand-features">
                     <li><i class="bi bi-check-circle-fill"></i> Manajemen Surat Masuk & Keluar</li>

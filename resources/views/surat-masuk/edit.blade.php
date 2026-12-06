@@ -76,6 +76,18 @@
                                 @enderror
                             </div>
 
+                            <!-- Klasifikasi Arsip -->
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Kode Klasifikasi Arsip</label>
+                                <select name="kategori_id" class="form-select @error('kategori_id') is-invalid @enderror">
+                                    <option value="">-- Pilih Kode Klasifikasi --</option>
+                                    @foreach($kategoriList as $kat)
+                                        <option value="{{ $kat->id }}" {{ old('kategori_id', $suratMasuk->kategori_id) == $kat->id ? 'selected' : '' }}>{{ $kat->kode }} - {{ $kat->nama_kategori }}</option>
+                                    @endforeach
+                                </select>
+                                @error('kategori_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+
                             <!-- Perihal -->
                             <div class="col-md-12 mb-3">
                                 <label class="form-label">Perihal <span class="text-danger">*</span></label>

@@ -47,11 +47,11 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="text-muted small">Tanggal Surat</label>
-                            <p class="mb-0">{{ $suratMasuk->tanggal_surat->format('d F Y') }}</p>
+                            <p class="mb-0">{{ \Carbon\Carbon::parse($suratMasuk->tanggal_surat)->translatedFormat('d F Y') }}</p>
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="text-muted small">Tanggal Terima</label>
-                            <p class="mb-0">{{ $suratMasuk->tanggal_terima->format('d F Y') }}</p>
+                            <p class="mb-0">{{ \Carbon\Carbon::parse($suratMasuk->tanggal_terima)->translatedFormat('d F Y') }}</p>
                         </div>
                         <div class="col-md-12 mb-3">
                             <label class="text-muted small">Pengirim</label>
@@ -115,15 +115,15 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="text-muted small">Waktu Input</label>
-                            <p class="mb-0">{{ $suratMasuk->created_at->format('d F Y H:i') }}</p>
+                            <p class="mb-0">{{ \Carbon\Carbon::parse($suratMasuk->created_at)->translatedFormat('d F Y H:i') }}</p>
                         </div>
                     </div>
 
                     <!-- File Preview -->
                      @if($suratMasuk->file_surat)
                         @php
-                            $filePath = public_path('uploads/surat_masuk/' . $suratMasuk->file_surat);
-                            $fileExists = file_exists($filePath);
+                            $filePath = \App\Services\PrivateFileService::resolvePath('surat_masuk', $suratMasuk->file_surat);
+                            $fileExists = $filePath !== null && file_exists($filePath);
                             $fileSize = $fileExists ? number_format(filesize($filePath) / 1024, 2) : '0';
                             
                             // Deteksi ekstensi file untuk icon yang sesuai
@@ -187,7 +187,7 @@
                                 {{ ucfirst($disposisi->status) }}
                             </span>
                         </div>
-                        <small class="text-muted">{{ $disposisi->tanggal_disposisi->format('d F Y') }}</small>
+                        <small class="text-muted">{{ \Carbon\Carbon::parse($disposisi->tanggal_disposisi)->translatedFormat('d F Y') }}</small>
                         <p class="mt-2 mb-0">{{ $disposisi->instruksi }}</p>
                     </div>
                     @empty

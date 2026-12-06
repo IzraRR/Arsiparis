@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>{{ config('app.name', 'E-Arsip') }} - @yield('title')</title>
+    <title>{{ config('app.name', 'Arsiparis') }} - @yield('title')</title>
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
@@ -132,7 +132,7 @@
     <div class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <i class="bi bi-folder2-open" style="font-size: 2rem;"></i>
-            <h4>E-ARSIP</h4>
+            <h4>ARSIPARIS</h4>
             <small>Tata Usaha</small>
         </div>
         
@@ -231,7 +231,7 @@
                 <div class="row align-items-center">
                     <div class="col-md-6">
                         <small class="text-muted">
-                            &copy; {{ date('Y') }} E-Arsip System. All rights reserved.
+                            &copy; {{ date('Y') }} Arsiparis. All rights reserved.
                         </small>
                     </div>
                     <div class="col-md-6 text-md-end">

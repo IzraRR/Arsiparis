@@ -42,7 +42,7 @@
                                 </div>
                                 <div class="col-md-6 mb-3">
                                     <label class="text-muted small">Tanggal Dokumen</label>
-                                    <h5>{{ $arsip->tanggal_dokumen->format('d F Y') }}</h5>
+                                    <h5>{{ \Carbon\Carbon::parse($arsip->tanggal_dokumen)->translatedFormat('d F Y') }}</h5>
                                 </div>
                                 
                                 <div class="col-md-12 mb-3">
@@ -84,7 +84,7 @@
                                 @if($arsip->keterangan)
                                 <div class="col-md-12 mb-3">
                                     <label class="text-muted small">Keterangan</label>
-                                    <div class="alert alert-light border">
+                                    <div class="p-3 d-flex align-items-center bg-light border rounded">
                                         {{ $arsip->keterangan }}
                                     </div>
                                 </div>
@@ -92,12 +92,12 @@
                                 
                                 <div class="col-md-6 mb-3">
                                     <label class="text-muted small">Tanggal Upload</label>
-                                    <p class="mb-0">{{ $arsip->created_at->format('d F Y H:i') }}</p>
+                                    <p class="mb-0">{{ \Carbon\Carbon::parse($arsip->created_at)->translatedFormat('d F Y H:i') }}</p>
                                 </div>
                                 
                                 <div class="col-md-6 mb-3">
                                     <label class="text-muted small">Terakhir Update</label>
-                                    <p class="mb-0">{{ $arsip->updated_at->format('d F Y H:i') }}</p>
+                                    <p class="mb-0">{{ \Carbon\Carbon::parse($arsip->updated_at)->translatedFormat('d F Y H:i') }}</p>
                                 </div>
                             </div>
                         </div>
@@ -114,8 +114,8 @@
                         </div>
                         <div class="card-body text-center">
                             @php
-                                $filePath = public_path('uploads/arsip/' . $arsip->file_dokumen);
-                                $fileExists = file_exists($filePath);
+                                $filePath = \App\Services\PrivateFileService::resolvePath('arsip', $arsip->file_dokumen);
+                                $fileExists = $filePath !== null && file_exists($filePath);
                                 $fileSize = $fileExists ? number_format(filesize($filePath) / 1024, 2) : '0';
                                 
                                 // Deteksi ekstensi file

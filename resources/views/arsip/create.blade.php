@@ -71,6 +71,19 @@
                                 @enderror
                             </div>
 
+                            <!-- Klasifikasi Keamanan -->
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Klasifikasi Keamanan & Akses <span class="text-danger">*</span></label>
+                                <select name="klasifikasi_keamanan" class="form-select @error('klasifikasi_keamanan') is-invalid @enderror">
+                                    @foreach(\App\Models\Arsip::KLASIFIKASI_KEAMANAN as $k => $v)
+                                        <option value="{{ $k }}" {{ old('klasifikasi_keamanan', 'biasa') === $k ? 'selected' : '' }}>{{ $v }}</option>
+                                    @endforeach
+                                </select>
+                                @error('klasifikasi_keamanan')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
                             <!-- File Upload -->
                             <div class="col-md-12 mb-3">
                                 <label class="form-label">File Dokumen <span class="text-danger">*</span></label>

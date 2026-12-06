@@ -42,8 +42,8 @@
                             </div>
 
                             <!-- Detail Surat (Auto Show) -->
-                            <div class="col-md-12 mb-3" id="surat-detail" style="display: none;">
-                                <div class="alert alert-info">
+                            <div class="col-md-12 mb-3" id="surat-detail">
+                                <div class="p-3 bg-info text-dark rounded">
                                     <h6 class="alert-heading"><i class="bi bi-info-circle"></i> Detail Surat</h6>
                                     <table class="table table-sm table-borderless mb-0">
                                         <tr>

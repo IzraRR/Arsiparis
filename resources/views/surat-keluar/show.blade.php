@@ -25,12 +25,38 @@
                     </a>
                 @endif
                 
-                <!-- Tombol Approve (hanya untuk Pimpinan dan jika status draft) -->
-                @if(auth()->user()->role == 'pimpinan' && $suratKeluar->status == 'draft')
+                <!-- Tahap 1: Ajukan Verifikasi -->
+                @if(in_array($suratKeluar->status_verifikasi, ['draft', 'ditolak']) && (auth()->user()->role == 'admin' || auth()->id() == $suratKeluar->user_id))
+                    <form action="{{ route('surat-keluar.ajukan-verifikasi', $suratKeluar->id) }}" method="POST" class="d-inline">
+                        @csrf
+                        <button type="submit" class="btn btn-info text-white">
+                            <i class="bi bi-send-plus"></i> Ajukan Verifikasi
+                        </button>
+                    </form>
+                @endif
+
+                <!-- Tahap 2: Verifikasi / Paraf (Pemeriksa: Admin/Pimpinan) -->
+                @if($suratKeluar->status_verifikasi == 'menunggu_verifikasi' && in_array(auth()->user()->role, ['admin', 'pimpinan']))
+                    <form action="{{ route('surat-keluar.verifikasi', $suratKeluar->id) }}" method="POST" class="d-inline">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-primary" onclick="return confirm('Verifikasi (paraf) surat ini?')">
+                            <i class="bi bi-patch-check"></i> Verifikasi / Paraf
+                        </button>
+                    </form>
+                    <form action="{{ route('surat-keluar.tolak', $suratKeluar->id) }}" method="POST" class="d-inline">
+                        @csrf
+                        <button type="submit" class="btn btn-outline-danger" onclick="return confirm('Kembalikan surat untuk revisi?')">
+                            <i class="bi bi-arrow-return-left"></i> Kembalikan Revisi
+                        </button>
+                    </form>
+                @endif
+
+                <!-- Tahap 3: Approve Akhir (khusus Pimpinan setelah diverifikasi) -->
+                @if(auth()->user()->role == 'pimpinan' && $suratKeluar->status == 'draft' && $suratKeluar->status_verifikasi == 'diverifikasi')
                     <form action="{{ route('surat-keluar.approve', $suratKeluar->id) }}" method="POST" class="d-inline">
                         @csrf
-                        <button type="submit" class="btn btn-primary" onclick="return confirm('Approve surat ini?')">
-                            <i class="bi bi-check-circle"></i> Approve
+                        <button type="submit" class="btn btn-primary" onclick="return confirm('Setujui (Approve) surat ini?')">
+                            <i class="bi bi-check-circle"></i> Approve Pimpinan
                         </button>
                     </form>
                 @endif
@@ -68,7 +94,7 @@
                         </div>
                         <div class="col-md-6 mb-3">
                             <label class="text-muted small">Tanggal Surat</label>
-                            <h5>{{ $suratKeluar->tanggal_surat->format('d F Y') }}</h5>
+                            <h5>{{ \Carbon\Carbon::parse($suratKeluar->tanggal_surat)->translatedFormat('d F Y') }}</h5>
                         </div>
                         
                         <div class="col-md-12 mb-3">
@@ -148,15 +174,15 @@
                         
                         <div class="col-md-6 mb-3">
                             <label class="text-muted small">Waktu Dibuat</label>
-                            <p class="mb-0">{{ $suratKeluar->created_at->format('d F Y H:i') }}</p>
+                            <p class="mb-0">{{ \Carbon\Carbon::parse($suratKeluar->created_at)->translatedFormat('d F Y H:i') }}</p>
                         </div>
                     </div>
 
                     <!-- File Preview -->
                     @if($suratKeluar->file_surat)
                         @php
-                            $filePath = public_path('uploads/surat_keluar/' . $suratKeluar->file_surat);
-                            $fileExists = file_exists($filePath);
+                            $filePath = \App\Services\PrivateFileService::resolvePath('surat_keluar', $suratKeluar->file_surat);
+                            $fileExists = $filePath !== null && file_exists($filePath);
                             $fileSize = $fileExists ? number_format(filesize($filePath) / 1024, 2) : '0';
                             
                             // Deteksi ekstensi file
@@ -213,7 +239,7 @@
                             <div class="timeline-marker bg-secondary"></div>
                             <div class="timeline-content">
                                 <h6 class="mb-1">Draft</h6>
-                                <small class="text-muted">{{ $suratKeluar->created_at->format('d F Y H:i') }}</small>
+                                <small class="text-muted">{{ \Carbon\Carbon::parse($suratKeluar->created_at)->translatedFormat('d F Y H:i') }}</small>
                                 <p class="mb-0 mt-1">Surat dibuat oleh {{ $suratKeluar->user->name }}</p>
                             </div>
                         </div>

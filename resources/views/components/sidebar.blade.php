@@ -19,6 +19,9 @@
     <a href="{{ route('arsip.index') }}" class="menu-item {{ str_contains($currentRoute, 'arsip') ? 'active' : '' }}">
         <i class="bi bi-folder"></i> Arsip Dokumen
     </a>
+    <a href="{{ route('penyusutan.index') }}" class="menu-item {{ str_contains($currentRoute, 'penyusutan') ? 'active' : '' }}">
+        <i class="bi bi-hourglass-split"></i> Penyusutan & JRA
+    </a>
     <a href="{{ route('disposisi.index') }}" class="menu-item {{ str_contains($currentRoute, 'disposisi') ? 'active' : '' }}">
         <i class="bi bi-diagram-3"></i> Disposisi
     </a>
@@ -60,6 +63,9 @@
     <a href="{{ route('arsip.index') }}" class="menu-item {{ str_contains($currentRoute, 'arsip') ? 'active' : '' }}">
         <i class="bi bi-folder"></i> Arsip Dokumen
     </a>
+    <a href="{{ route('penyusutan.index') }}" class="menu-item {{ str_contains($currentRoute, 'penyusutan') ? 'active' : '' }}">
+        <i class="bi bi-hourglass-split"></i> Penyusutan & JRA
+    </a>
     <a href="{{ route('laporan.index') }}" class="menu-item {{ str_contains($currentRoute, 'laporan') ? 'active' : '' }}">
         <i class="bi bi-file-earmark-text"></i> Laporan
     </a>
@@ -81,6 +87,9 @@
     </a>
     <a href="{{ route('arsip.index') }}" class="menu-item {{ str_contains($currentRoute, 'arsip') ? 'active' : '' }}">
         <i class="bi bi-folder"></i> Arsip Dokumen
+    </a>
+    <a href="{{ route('penyusutan.index') }}" class="menu-item {{ str_contains($currentRoute, 'penyusutan') ? 'active' : '' }}">
+        <i class="bi bi-hourglass-split"></i> Penyusutan & JRA
     </a>
 @endif
 

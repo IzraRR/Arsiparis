@@ -53,6 +53,18 @@
                                 @enderror
                             </div>
 
+                            <!-- Klasifikasi Arsip -->
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label">Kode Klasifikasi Arsip</label>
+                                <select name="kategori_id" class="form-select @error('kategori_id') is-invalid @enderror">
+                                    <option value="">-- Pilih Kode Klasifikasi --</option>
+                                    @foreach($kategoriList as $kat)
+                                        <option value="{{ $kat->id }}" {{ old('kategori_id', $suratKeluar->kategori_id) == $kat->id ? 'selected' : '' }}>{{ $kat->kode }} - {{ $kat->nama_kategori }}</option>
+                                    @endforeach
+                                </select>
+                                @error('kategori_id')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                            </div>
+
                             <!-- Perihal -->
                             <div class="col-md-12 mb-3">
                                 <label class="form-label">Perihal <span class="text-danger">*</span></label>
@@ -60,6 +72,16 @@
                                           class="form-control @error('perihal') is-invalid @enderror" 
                                           placeholder="Masukkan perihal surat...">{{ old('perihal', $suratKeluar->perihal) }}</textarea>
                                 @error('perihal')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+
+                            <div class="mb-3">
+                                <label for="lampiran" class="form-label">Lampiran</label>
+                                <input type="text" class="form-control @error('lampiran') is-invalid @enderror" 
+                                    id="lampiran" name="lampiran" value="{{ old('lampiran', $suratKeluar->lampiran) }}" 
+                                    placeholder="Contoh: 1 Berkas">
+                                @error('lampiran')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>

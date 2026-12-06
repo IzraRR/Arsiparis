@@ -109,7 +109,7 @@
 
                     <!-- Tanggal -->
                     <p class="text-muted small mb-2">
-                        <i class="bi bi-calendar"></i> {{ $item->tanggal_dokumen->format('d M Y') }}
+                        <i class="bi bi-calendar"></i> {{ \Carbon\Carbon::parse($item->tanggal_dokumen)->translatedFormat('d M Y') }}
                     </p>
 
                     <!-- Tags -->

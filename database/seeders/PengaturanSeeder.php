@@ -15,7 +15,7 @@ class PengaturanSeeder extends Seeder
         $pengaturan = [
             [
                 'key_name' => 'nama_aplikasi',
-                'key_value' => 'E-Arsip',
+                'key_value' => 'Arsiparis',
                 'deskripsi' => 'Nama aplikasi sistem arsip elektronik',
             ],
             [
@@ -86,5 +86,8 @@ class PengaturanSeeder extends Seeder
         }
     }
 }
+
+
+
 
 

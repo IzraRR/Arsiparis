@@ -62,9 +62,7 @@
     <div class="card shadow-sm">
         <div class="card-header bg-white d-flex justify-content-between align-items-center">
             <h5 class="mb-0"><i class="bi bi-list-ul"></i> Daftar Log Aktivitas</h5>
-            <button type="button" class="btn btn-sm btn-danger" data-bs-toggle="modal" data-bs-target="#clearModal">
-                <i class="bi bi-trash"></i> Hapus Log Lama
-            </button>
+            <span class="badge bg-dark"><i class="bi bi-shield-lock"></i> Log Audit Permanen (Tidak Dapat Dihapus)</span>
         </div>
         <div class="card-body">
             <div class="table-responsive">
@@ -104,19 +102,9 @@
                             <td><span class="badge bg-secondary">{{ $log->modul }}</span></td>
                             <td>{{ Str::limit($log->keterangan, 60) }}</td>
                             <td class="text-center">
-                                <div class="btn-group" role="group">
-                                    <a href="{{ route('admin.log-aktivitas.show', $log->id) }}" class="btn btn-sm btn-info" title="Detail">
-                                        <i class="bi bi-eye"></i>
-                                    </a>
-                                    <form action="{{ route('admin.log-aktivitas.destroy', $log->id) }}" method="POST" 
-                                          class="d-inline" onsubmit="return confirm('Yakin ingin menghapus log ini?');">
-                                        @csrf
-                                        @method('DELETE')
-                                        <button type="submit" class="btn btn-sm btn-danger" title="Hapus">
-                                            <i class="bi bi-trash"></i>
-                                        </button>
-                                    </form>
-                                </div>
+                                <a href="{{ route('admin.log-aktivitas.show', $log->id) }}" class="btn btn-sm btn-info" title="Detail">
+                                    <i class="bi bi-eye"></i>
+                                </a>
                             </td>
                         </tr>
                         @empty
@@ -139,32 +127,9 @@
     </div>
 </div>
 
-<!-- Modal Clear Old Logs -->
-<div class="modal fade" id="clearModal" tabindex="-1">
-    <div class="modal-dialog">
-        <div class="modal-content">
-            <form action="{{ route('admin.log-aktivitas.clear') }}" method="POST">
-                @csrf
-                <div class="modal-header">
-                    <h5 class="modal-title">Hapus Log Lama</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body">
-                    <p>Masukkan jumlah hari untuk menghapus log yang lebih lama dari hari tersebut.</p>
-                    <div class="mb-3">
-                        <label class="form-label">Hapus log lebih dari (hari)</label>
-                        <input type="number" name="days" class="form-control" value="30" min="1" max="365" required>
-                        <small class="text-muted">Contoh: 30 = hapus log yang lebih dari 30 hari</small>
-                    </div>
-                </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" class="btn btn-danger">Hapus</button>
-                </div>
-            </form>
-        </div>
-    </div>
-</div>
 @endsection
+
+
+
 
 

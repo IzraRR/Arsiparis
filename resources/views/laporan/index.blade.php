@@ -57,16 +57,16 @@
                         </div>
                         <div class="small">
                             <div class="d-flex justify-content-between mb-1">
-                                <span>🔴 Prioritas Tinggi:</span>
-                                <strong id="stat-surat-masuk-tinggi">0</strong>
+                                <span>🔴 Prioritas Segera:</span>
+                                <strong id="stat-surat-masuk-segera">0</strong>
                             </div>
                             <div class="d-flex justify-content-between mb-1">
-                                <span>🟡 Prioritas Sedang:</span>
-                                <strong id="stat-surat-masuk-sedang">0</strong>
+                                <span>🟡 Prioritas Penting:</span>
+                                <strong id="stat-surat-masuk-penting">0</strong>
                             </div>
                             <div class="d-flex justify-content-between">
-                                <span>🟢 Prioritas Rendah:</span>
-                                <strong id="stat-surat-masuk-rendah">0</strong>
+                                <span>🟢 Prioritas Biasa:</span>
+                                <strong id="stat-surat-masuk-biasa">0</strong>
                             </div>
                         </div>
                     </div>
@@ -278,9 +278,9 @@
             .then(data => {
                 // Update Surat Masuk
                 document.getElementById('stat-surat-masuk-total').textContent = data.surat_masuk.total;
-                document.getElementById('stat-surat-masuk-tinggi').textContent = data.surat_masuk.prioritas_tinggi;
-                document.getElementById('stat-surat-masuk-sedang').textContent = data.surat_masuk.prioritas_sedang;
-                document.getElementById('stat-surat-masuk-rendah').textContent = data.surat_masuk.prioritas_rendah;
+                document.getElementById('stat-surat-masuk-segera').textContent = data.surat_masuk.prioritas_segera;
+                document.getElementById('stat-surat-masuk-penting').textContent = data.surat_masuk.prioritas_penting;
+                document.getElementById('stat-surat-masuk-biasa').textContent = data.surat_masuk.prioritas_biasa;
 
                 // Update Surat Keluar
                 document.getElementById('stat-surat-keluar-total').textContent = data.surat_keluar.total;

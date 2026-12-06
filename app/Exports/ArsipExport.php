@@ -29,12 +29,12 @@ class ArsipExport implements FromCollection, WithHeadings, WithStyles, WithTitle
         return $this->data->map(function ($item, $index) {
             return [
                 'no' => $index + 1,
-                'kode_arsip' => $item->kode_arsip ?? '-',
+                //'kode_arsip' => $item->kode_arsip ?? '-',
                 'nomor_dokumen' => $item->nomor_dokumen ?? '-',
                 'judul' => $item->judul,
                 'kategori' => $item->kategori->nama_kategori ?? '-',
-                'tanggal_arsip' => $item->tanggal_arsip ? $item->tanggal_arsip->format('d/m/Y') : '-',
-                'lokasi_fisik' => $item->lokasi_fisik ?? '-',
+                'tanggal_dokumen' => $item->tanggal_dokumen ? $item->tanggal_dokumen->format('d/m/Y') : '-',
+                //'lokasi_fisik' => $item->lokasi_fisik ?? '-',
                 'keterangan' => $item->keterangan ?? '-',
             ];
         });
@@ -44,12 +44,12 @@ class ArsipExport implements FromCollection, WithHeadings, WithStyles, WithTitle
     {
         return [
             'NO',
-            'KODE ARSIP',
+            //'KODE ARSIP',
             'NO. DOKUMEN',
             'JUDUL',
             'KATEGORI',
-            'TGL ARSIP',
-            'LOKASI FISIK',
+            'TGL DOKUMEN',
+            //'LOKASI FISIK',
             'KETERANGAN',
         ];
     }

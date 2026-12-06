@@ -21,3 +21,7 @@ yarn-error.log
 # Uploads folder
 /public/uploads/
 !/public/uploads/.gitkeep
+
+# Local archives & agent config
+*.zip
+/.agents/
