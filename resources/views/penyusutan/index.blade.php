@@ -159,18 +159,6 @@
 
 @push('styles')
 <style>
-    /* Animasi masuk kotak JRA */
-    @keyframes jraFadeUp {
-        from {
-            opacity: 0;
-            transform: translateY(16px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
     @keyframes usulkanPulse {
         0% {
             box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55);
@@ -181,112 +169,6 @@
         100% {
             box-shadow: 0 0 0 0 rgba(255, 255, 255, 0);
         }
-    }
-
-    /* Kotak statistik berwarna */
-    .jra-card {
-        border: none;
-        border-radius: 14px;
-        overflow: hidden;
-        position: relative;
-        opacity: 0;
-        animation: jraFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-        animation-delay: var(--delay, 0ms);
-        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-                    box-shadow 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .jra-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: -120%;
-        width: 70%;
-        height: 100%;
-        background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.22), transparent);
-        transform: skewX(-20deg);
-        transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-        pointer-events: none;
-    }
-
-    .jra-card:hover::before {
-        left: 140%;
-    }
-
-    .jra-card:hover {
-        transform: translateY(-6px) scale(1.01);
-    }
-
-    .jra-card-primary {
-        background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-        box-shadow: 0 8px 20px rgba(37, 99, 235, 0.24);
-    }
-    .jra-card-primary:hover {
-        box-shadow: 0 14px 28px rgba(37, 99, 235, 0.38);
-    }
-
-    .jra-card-danger {
-        background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%);
-        box-shadow: 0 8px 20px rgba(220, 38, 38, 0.24);
-    }
-    .jra-card-danger:hover {
-        box-shadow: 0 14px 28px rgba(220, 38, 38, 0.38);
-    }
-
-    .jra-card-success {
-        background: linear-gradient(135deg, #16a34a 0%, #15803d 100%);
-        box-shadow: 0 8px 20px rgba(22, 163, 74, 0.24);
-    }
-    .jra-card-success:hover {
-        box-shadow: 0 14px 28px rgba(22, 163, 74, 0.38);
-    }
-
-    .jra-icon-badge {
-        width: 28px;
-        height: 28px;
-        border-radius: 8px;
-        background: rgba(255, 255, 255, 0.2);
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 0.95rem;
-        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.3s ease;
-    }
-
-    .jra-card:hover .jra-icon-badge {
-        transform: scale(1.12) rotate(-6deg);
-        background: rgba(255, 255, 255, 0.3);
-    }
-
-    .jra-label {
-        font-weight: 600;
-        letter-spacing: 0.2px;
-        opacity: 0.92;
-    }
-
-    .jra-count {
-        font-size: 2.1rem;
-        line-height: 1.15;
-        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .jra-card:hover .jra-count {
-        transform: translateX(3px);
-    }
-
-    .jra-bg-icon {
-        position: absolute;
-        right: -10px;
-        bottom: -18px;
-        font-size: 5.5rem;
-        opacity: 0.12;
-        pointer-events: none;
-        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-    }
-
-    .jra-card:hover .jra-bg-icon {
-        transform: scale(1.12) rotate(-8deg);
-        opacity: 0.2;
     }
 
     /* Tombol Usulkan */
@@ -342,7 +224,6 @@
         transform: translateX(4px);
     }
 
-    /* Tombol Buat Usulan & Panel Bawah */
     .btn-buat-usulan {
         border-radius: 999px;
         padding: 0.35rem 0.9rem;
@@ -354,19 +235,6 @@
         box-shadow: 0 6px 14px rgba(13, 110, 253, 0.28);
     }
 
-    .jra-panel {
-        border: none;
-        border-radius: 12px;
-        overflow: hidden;
-        transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-                    box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .jra-panel:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 10px 24px rgba(15, 23, 42, 0.1) !important;
-    }
-
     .jra-header-primary {
         background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
     }
@@ -376,20 +244,12 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .jra-card,
         .btn-usulkan.has-pending {
             animation: none;
-            opacity: 1;
         }
-        .jra-card,
-        .jra-card::before,
-        .jra-icon-badge,
-        .jra-count,
-        .jra-bg-icon,
         .btn-usulkan,
         .btn-usulkan .btn-arrow,
-        .btn-buat-usulan,
-        .jra-panel {
+        .btn-buat-usulan {
             transition: none;
         }
     }

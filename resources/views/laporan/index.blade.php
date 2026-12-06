@@ -7,7 +7,7 @@
 <div class="container-fluid">
     
     <!-- Filter Section -->
-    <div class="card mb-4 shadow-sm">
+    <div class="card jra-panel mb-4 shadow-sm">
         <div class="card-body">
             <h5 class="card-title mb-3">
                 <i class="bi bi-funnel"></i> Filter Periode Laporan
@@ -46,107 +46,111 @@
         <div class="row g-4 mb-4">
             <!-- Surat Masuk Card -->
             <div class="col-xl-3 col-md-6">
-                <div class="card stat-card bg-primary text-white h-100">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div>
-                                <h6 class="text-white-50 mb-2">Surat Masuk</h6>
-                                <h2 class="mb-0" id="stat-surat-masuk-total">0</h2>
+                <div class="card jra-card jra-card-primary text-white h-100" style="--delay: 0ms;">
+                    <div class="card-body position-relative p-4">
+                        <div class="z-1 position-relative">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="jra-icon-badge"><i class="bi bi-envelope"></i></span>
+                                <small class="jra-label">Surat Masuk</small>
                             </div>
-                            <i class="bi bi-envelope icon"></i>
+                            <h2 class="jra-count fw-bold mb-3" id="stat-surat-masuk-total">0</h2>
+                            <div class="small pt-2 border-top border-white border-opacity-25">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="opacity-75">Prioritas Segera</span>
+                                    <strong id="stat-surat-masuk-segera">0</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="opacity-75">Prioritas Penting</span>
+                                    <strong id="stat-surat-masuk-penting">0</strong>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="opacity-75">Prioritas Biasa</span>
+                                    <strong id="stat-surat-masuk-biasa">0</strong>
+                                </div>
+                            </div>
                         </div>
-                        <div class="small">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>🔴 Prioritas Segera:</span>
-                                <strong id="stat-surat-masuk-segera">0</strong>
-                            </div>
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>🟡 Prioritas Penting:</span>
-                                <strong id="stat-surat-masuk-penting">0</strong>
-                            </div>
-                            <div class="d-flex justify-content-between">
-                                <span>🟢 Prioritas Biasa:</span>
-                                <strong id="stat-surat-masuk-biasa">0</strong>
-                            </div>
-                        </div>
+                        <i class="bi bi-envelope jra-bg-icon" aria-hidden="true"></i>
                     </div>
                 </div>
             </div>
 
             <!-- Surat Keluar Card -->
             <div class="col-xl-3 col-md-6">
-                <div class="card stat-card bg-success text-white h-100">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div>
-                                <h6 class="text-white-50 mb-2">Surat Keluar</h6>
-                                <h2 class="mb-0" id="stat-surat-keluar-total">0</h2>
+                <div class="card jra-card jra-card-success text-white h-100" style="--delay: 80ms;">
+                    <div class="card-body position-relative p-4">
+                        <div class="z-1 position-relative">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="jra-icon-badge"><i class="bi bi-send"></i></span>
+                                <small class="jra-label">Surat Keluar</small>
                             </div>
-                            <i class="bi bi-send icon"></i>
+                            <h2 class="jra-count fw-bold mb-3" id="stat-surat-keluar-total">0</h2>
+                            <div class="small pt-2 border-top border-white border-opacity-25">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="opacity-75">Draft</span>
+                                    <strong id="stat-surat-keluar-draft">0</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="opacity-75">Approved</span>
+                                    <strong id="stat-surat-keluar-approved">0</strong>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="opacity-75">Terkirim</span>
+                                    <strong id="stat-surat-keluar-sent">0</strong>
+                                </div>
+                            </div>
                         </div>
-                        <div class="small">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>📝 Draft:</span>
-                                <strong id="stat-surat-keluar-draft">0</strong>
-                            </div>
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>✅ Approved:</span>
-                                <strong id="stat-surat-keluar-approved">0</strong>
-                            </div>
-                            <div class="d-flex justify-content-between">
-                                <span>📤 Terkirim:</span>
-                                <strong id="stat-surat-keluar-sent">0</strong>
-                            </div>
-                        </div>
+                        <i class="bi bi-send jra-bg-icon" aria-hidden="true"></i>
                     </div>
                 </div>
             </div>
 
             <!-- Disposisi Card -->
             <div class="col-xl-3 col-md-6">
-                <div class="card stat-card bg-warning text-white h-100">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div>
-                                <h6 class="text-white-50 mb-2">Disposisi</h6>
-                                <h2 class="mb-0" id="stat-disposisi-total">0</h2>
+                <div class="card jra-card jra-card-warning text-white h-100" style="--delay: 160ms;">
+                    <div class="card-body position-relative p-4">
+                        <div class="z-1 position-relative">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="jra-icon-badge"><i class="bi bi-diagram-3"></i></span>
+                                <small class="jra-label">Disposisi</small>
                             </div>
-                            <i class="bi bi-diagram-3 icon"></i>
+                            <h2 class="jra-count fw-bold mb-3" id="stat-disposisi-total">0</h2>
+                            <div class="small pt-2 border-top border-white border-opacity-25">
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="opacity-75">Pending</span>
+                                    <strong id="stat-disposisi-pending">0</strong>
+                                </div>
+                                <div class="d-flex justify-content-between mb-1">
+                                    <span class="opacity-75">Proses</span>
+                                    <strong id="stat-disposisi-proses">0</strong>
+                                </div>
+                                <div class="d-flex justify-content-between">
+                                    <span class="opacity-75">Selesai</span>
+                                    <strong id="stat-disposisi-selesai">0</strong>
+                                </div>
+                            </div>
                         </div>
-                        <div class="small">
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>⏳ Pending:</span>
-                                <strong id="stat-disposisi-pending">0</strong>
-                            </div>
-                            <div class="d-flex justify-content-between mb-1">
-                                <span>🔄 Proses:</span>
-                                <strong id="stat-disposisi-proses">0</strong>
-                            </div>
-                            <div class="d-flex justify-content-between">
-                                <span>✔️ Selesai:</span>
-                                <strong id="stat-disposisi-selesai">0</strong>
-                            </div>
-                        </div>
+                        <i class="bi bi-diagram-3 jra-bg-icon" aria-hidden="true"></i>
                     </div>
                 </div>
             </div>
 
             <!-- Arsip Card -->
             <div class="col-xl-3 col-md-6">
-                <div class="card stat-card bg-info text-white h-100">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-center mb-3">
-                            <div>
-                                <h6 class="text-white-50 mb-2">Total Arsip</h6>
-                                <h2 class="mb-0" id="stat-arsip-total">0</h2>
+                <div class="card jra-card jra-card-info text-white h-100" style="--delay: 240ms;">
+                    <div class="card-body position-relative p-4">
+                        <div class="z-1 position-relative">
+                            <div class="d-flex align-items-center gap-2 mb-2">
+                                <span class="jra-icon-badge"><i class="bi bi-folder"></i></span>
+                                <small class="jra-label">Total Arsip</small>
                             </div>
-                            <i class="bi bi-folder icon"></i>
-                        </div>
-                        <div class="small" id="stat-arsip-kategori">
-                            <div class="text-center py-2">
-                                <em>Memuat kategori...</em>
+                            <h2 class="jra-count fw-bold mb-3" id="stat-arsip-total">0</h2>
+                            <div class="small pt-2 border-top border-white border-opacity-25" id="stat-arsip-kategori">
+                                <div class="text-center py-2 opacity-75">
+                                    <em>Memuat kategori...</em>
+                                </div>
                             </div>
                         </div>
+                        <i class="bi bi-folder jra-bg-icon" aria-hidden="true"></i>
                     </div>
                 </div>
             </div>
@@ -155,7 +159,7 @@
         <!-- Export Actions -->
         <div class="row mb-4">
             <div class="col-12">
-                <div class="card shadow-sm">
+                <div class="card jra-panel shadow-sm">
                     <div class="card-header bg-white">
                         <h5 class="mb-0">
                             <i class="bi bi-download"></i> Export Laporan

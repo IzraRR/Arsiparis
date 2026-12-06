@@ -6,81 +6,88 @@
 @section('content')
 <div class="container-fluid">
     <!-- Welcome Card -->
-    <div class="card bg-gradient-info text-white mb-4">
-        <div class="card-body">
-            <h4 class="mb-2">
-                <i class="bi bi-person-circle"></i> Selamat Datang, {{ auth()->user()->name }}
-            </h4>
-            <p class="mb-0">{{ auth()->user()->unit_kerja }} - {{ auth()->user()->nip }}</p>
+    <div class="card jra-card jra-card-purple text-white mb-4" style="--delay: 0ms;">
+        <div class="card-body position-relative p-4">
+            <div class="z-1 position-relative">
+                <h4 class="mb-1 fw-bold">
+                    <i class="bi bi-person-circle me-1"></i> Selamat Datang, {{ auth()->user()->name }}
+                </h4>
+                <p class="mb-0 opacity-75">{{ auth()->user()->unit_kerja }} - {{ auth()->user()->nip }}</p>
+            </div>
+            <i class="bi bi-person-circle jra-bg-icon" aria-hidden="true"></i>
         </div>
     </div>
 
     <!-- Statistik Cards -->
     <div class="row g-4 mb-4">
         <div class="col-xl-3 col-md-6">
-            <div class="card stat-card bg-primary text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="text-white-50 mb-2">Surat Masuk Saya</h6>
-                            <h2 class="mb-0">{{ $my_surat_masuk }}</h2>
+            <div class="card jra-card jra-card-primary text-white h-100" style="--delay: 60ms;">
+                <div class="card-body position-relative p-4">
+                    <div class="z-1 position-relative">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="jra-icon-badge"><i class="bi bi-envelope"></i></span>
+                            <small class="jra-label">Surat Masuk Saya</small>
                         </div>
-                        <i class="bi bi-envelope icon"></i>
+                        <h2 class="jra-count fw-bold mb-1">{{ $my_surat_masuk }}</h2>
+                        <small class="opacity-75 d-block">
+                            <i class="bi bi-file-earmark me-1"></i>Yang saya input
+                        </small>
                     </div>
-                    <small class="mt-2 d-block">
-                        <i class="bi bi-file-earmark"></i> Yang saya input
-                    </small>
+                    <i class="bi bi-envelope jra-bg-icon" aria-hidden="true"></i>
                 </div>
             </div>
         </div>
 
         <div class="col-xl-3 col-md-6">
-            <div class="card stat-card bg-success text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="text-white-50 mb-2">Surat Keluar Saya</h6>
-                            <h2 class="mb-0">{{ $my_surat_keluar }}</h2>
+            <div class="card jra-card jra-card-success text-white h-100" style="--delay: 120ms;">
+                <div class="card-body position-relative p-4">
+                    <div class="z-1 position-relative">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="jra-icon-badge"><i class="bi bi-send"></i></span>
+                            <small class="jra-label">Surat Keluar Saya</small>
                         </div>
-                        <i class="bi bi-send icon"></i>
+                        <h2 class="jra-count fw-bold mb-1">{{ $my_surat_keluar }}</h2>
+                        <small class="opacity-75 d-block">
+                            <i class="bi bi-file-earmark me-1"></i>Yang saya buat
+                        </small>
                     </div>
-                    <small class="mt-2 d-block">
-                        <i class="bi bi-file-earmark"></i> Yang saya buat
-                    </small>
+                    <i class="bi bi-send jra-bg-icon" aria-hidden="true"></i>
                 </div>
             </div>
         </div>
 
         <div class="col-xl-3 col-md-6">
-            <div class="card stat-card bg-warning text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="text-white-50 mb-2">Disposisi Saya</h6>
-                            <h2 class="mb-0">{{ $my_disposisi }}</h2>
+            <div class="card jra-card jra-card-warning text-white h-100" style="--delay: 180ms;">
+                <div class="card-body position-relative p-4">
+                    <div class="z-1 position-relative">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="jra-icon-badge"><i class="bi bi-diagram-3"></i></span>
+                            <small class="jra-label">Disposisi Saya</small>
                         </div>
-                        <i class="bi bi-diagram-3 icon"></i>
+                        <h2 class="jra-count fw-bold mb-1">{{ $my_disposisi }}</h2>
+                        <small class="opacity-75 d-block">
+                            <i class="bi bi-clock me-1"></i>Pending: {{ $disposisi_pending }}
+                        </small>
                     </div>
-                    <small class="mt-2 d-block">
-                        <i class="bi bi-clock"></i> Pending: {{ $disposisi_pending }}
-                    </small>
+                    <i class="bi bi-diagram-3 jra-bg-icon" aria-hidden="true"></i>
                 </div>
             </div>
         </div>
 
         <div class="col-xl-3 col-md-6">
-            <div class="card stat-card bg-info text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="text-white-50 mb-2">Tugas Hari Ini</h6>
-                            <h2 class="mb-0">{{ $disposisi_pending }}</h2>
+            <div class="card jra-card jra-card-info text-white h-100" style="--delay: 240ms;">
+                <div class="card-body position-relative p-4">
+                    <div class="z-1 position-relative">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="jra-icon-badge"><i class="bi bi-list-check"></i></span>
+                            <small class="jra-label">Tugas Hari Ini</small>
                         </div>
-                        <i class="bi bi-list-check icon"></i>
+                        <h2 class="jra-count fw-bold mb-1">{{ $disposisi_pending }}</h2>
+                        <small class="opacity-75 d-block">
+                            <i class="bi bi-hourglass-split me-1"></i>Perlu dikerjakan
+                        </small>
                     </div>
-                    <small class="mt-2 d-block">
-                        <i class="bi bi-hourglass-split"></i> Perlu dikerjakan
-                    </small>
+                    <i class="bi bi-list-check jra-bg-icon" aria-hidden="true"></i>
                 </div>
             </div>
         </div>

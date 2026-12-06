@@ -8,69 +8,73 @@
     <!-- Statistik Cards -->
     <div class="row g-4 mb-4">
         <div class="col-xl-3 col-md-6">
-            <div class="card stat-card bg-primary text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="text-white-50 mb-2">Total Surat Masuk</h6>
-                            <h2 class="mb-0">{{ $total_surat_masuk }}</h2>
+            <div class="card jra-card jra-card-primary text-white h-100" style="--delay: 0ms;">
+                <div class="card-body position-relative p-4">
+                    <div class="z-1 position-relative">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="jra-icon-badge"><i class="bi bi-envelope"></i></span>
+                            <small class="jra-label">Total Surat Masuk</small>
                         </div>
-                        <i class="bi bi-envelope icon"></i>
+                        <h2 class="jra-count fw-bold mb-1">{{ $total_surat_masuk }}</h2>
+                        <small class="opacity-75 d-block">
+                            <i class="bi bi-clock me-1"></i>Pending: {{ $surat_masuk_pending }}
+                        </small>
                     </div>
-                    <small class="mt-2 d-block">
-                        <i class="bi bi-clock"></i> Pending: {{ $surat_masuk_pending }}
-                    </small>
+                    <i class="bi bi-envelope jra-bg-icon" aria-hidden="true"></i>
                 </div>
             </div>
         </div>
 
         <div class="col-xl-3 col-md-6">
-            <div class="card stat-card bg-success text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="text-white-50 mb-2">Total Surat Keluar</h6>
-                            <h2 class="mb-0">{{ $total_surat_keluar }}</h2>
+            <div class="card jra-card jra-card-success text-white h-100" style="--delay: 80ms;">
+                <div class="card-body position-relative p-4">
+                    <div class="z-1 position-relative">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="jra-icon-badge"><i class="bi bi-send"></i></span>
+                            <small class="jra-label">Total Surat Keluar</small>
                         </div>
-                        <i class="bi bi-send icon"></i>
+                        <h2 class="jra-count fw-bold mb-1">{{ $total_surat_keluar }}</h2>
+                        <small class="opacity-75 d-block">
+                            <i class="bi bi-file-text me-1"></i>Draft: {{ $surat_keluar_draft }}
+                        </small>
                     </div>
-                    <small class="mt-2 d-block">
-                        <i class="bi bi-file-text"></i> Draft: {{ $surat_keluar_draft }}
-                    </small>
+                    <i class="bi bi-send jra-bg-icon" aria-hidden="true"></i>
                 </div>
             </div>
         </div>
 
         <div class="col-xl-3 col-md-6">
-            <div class="card stat-card bg-warning text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="text-white-50 mb-2">Total Arsip</h6>
-                            <h2 class="mb-0">{{ $total_arsip }}</h2>
+            <div class="card jra-card jra-card-warning text-white h-100" style="--delay: 160ms;">
+                <div class="card-body position-relative p-4">
+                    <div class="z-1 position-relative">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="jra-icon-badge"><i class="bi bi-folder"></i></span>
+                            <small class="jra-label">Total Arsip</small>
                         </div>
-                        <i class="bi bi-folder icon"></i>
+                        <h2 class="jra-count fw-bold mb-1">{{ $total_arsip }}</h2>
+                        <small class="opacity-75 d-block">
+                            <i class="bi bi-files me-1"></i>Dokumen tersimpan
+                        </small>
                     </div>
-                    <small class="mt-2 d-block">
-                        <i class="bi bi-files"></i> Dokumen tersimpan
-                    </small>
+                    <i class="bi bi-folder jra-bg-icon" aria-hidden="true"></i>
                 </div>
             </div>
         </div>
 
         <div class="col-xl-3 col-md-6">
-            <div class="card stat-card bg-info text-white">
-                <div class="card-body">
-                    <div class="d-flex justify-content-between align-items-center">
-                        <div>
-                            <h6 class="text-white-50 mb-2">Total User Aktif</h6>
-                            <h2 class="mb-0">{{ $total_users }}</h2>
+            <div class="card jra-card jra-card-info text-white h-100" style="--delay: 240ms;">
+                <div class="card-body position-relative p-4">
+                    <div class="z-1 position-relative">
+                        <div class="d-flex align-items-center gap-2 mb-2">
+                            <span class="jra-icon-badge"><i class="bi bi-people"></i></span>
+                            <small class="jra-label">Total User Aktif</small>
                         </div>
-                        <i class="bi bi-people icon"></i>
+                        <h2 class="jra-count fw-bold mb-1">{{ $total_users }}</h2>
+                        <small class="opacity-75 d-block">
+                            <i class="bi bi-person-check me-1"></i>User terdaftar
+                        </small>
                     </div>
-                    <small class="mt-2 d-block">
-                        <i class="bi bi-person-check"></i> User terdaftar
-                    </small>
+                    <i class="bi bi-people jra-bg-icon" aria-hidden="true"></i>
                 </div>
             </div>
         </div>
@@ -79,9 +83,9 @@
     <!-- Charts Row -->
     <div class="row g-4 mb-4">
         <div class="col-lg-6">
-            <div class="card stat-card">
-                <div class="card-header bg-white">
-                    <h5 class="mb-0">Status Surat Masuk</h5>
+            <div class="card jra-panel shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-semibold">Status Surat Masuk</h5>
                 </div>
                 <div class="card-body">
                     <canvas id="chartSuratMasuk" height="200"></canvas>
@@ -90,9 +94,9 @@
         </div>
 
         <div class="col-lg-6">
-            <div class="card stat-card">
-                <div class="card-header bg-white">
-                    <h5 class="mb-0">Status Surat Keluar</h5>
+            <div class="card jra-panel shadow-sm">
+                <div class="card-header bg-white py-3">
+                    <h5 class="mb-0 fw-semibold">Status Surat Keluar</h5>
                 </div>
                 <div class="card-body">
                     <canvas id="chartSuratKeluar" height="200"></canvas>
@@ -104,7 +108,7 @@
     <!-- Recent Data Tables -->
     <div class="row g-4">
         <div class="col-lg-6">
-            <div class="card stat-card">
+            <div class="card jra-panel shadow-sm">
                 <div class="card-header bg-white d-flex justify-content-between align-items-center">
                     <h5 class="mb-0">Surat Masuk Terbaru</h5>
                     <a href="{{ route('surat-masuk.index') }}" class="btn btn-sm btn-primary">Lihat Semua</a>
