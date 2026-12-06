@@ -226,44 +226,220 @@
             letter-spacing: -0.2px;
         }
 
-        /* Tombol Toggle Dark / Light Mode */
-        .theme-toggle-btn {
-            display: inline-flex;
-            align-items: center;
-            gap: 7px;
-            height: 38px;
-            padding: 0 13px;
+        /* Interactive Sky Switch (Dark / Light Toggle) */
+        .theme-sky-switch {
+            position: relative;
+            width: 72px;
+            height: 36px;
+            padding: 0;
             border-radius: 999px;
-            border: 1px solid var(--app-border);
-            background: var(--app-surface-subtle);
-            color: var(--app-text);
-            font-size: 0.8rem;
-            font-weight: 600;
+            border: 1px solid rgba(125, 211, 252, 0.35);
+            background: linear-gradient(135deg, #061331 0%, #0f2962 100%);
             cursor: pointer;
-            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
-                        border-color 0.2s ease,
-                        box-shadow 0.2s ease,
-                        background-color 0.2s ease;
+            overflow: hidden;
+            box-shadow:
+                inset 0 2px 6px rgba(2, 6, 23, 0.6),
+                0 4px 14px rgba(14, 165, 233, 0.2);
+            transition: background 0.45s ease, border-color 0.45s ease, box-shadow 0.3s ease, transform 0.22s ease;
         }
 
-        .theme-toggle-btn:hover {
+        .theme-sky-switch:hover {
             transform: translateY(-1.5px);
-            border-color: #38bdf8;
-            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.22);
+            box-shadow:
+                inset 0 2px 6px rgba(2, 6, 23, 0.5),
+                0 6px 18px rgba(56, 189, 248, 0.35);
         }
 
-        .theme-toggle-btn i {
-            font-size: 0.95rem;
-            color: #38bdf8;
-            transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+        [data-theme="light"] .theme-sky-switch {
+            background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 60%, #93c5fd 100%);
+            border-color: rgba(37, 99, 235, 0.28);
+            box-shadow:
+                inset 0 2px 6px rgba(3, 105, 161, 0.22),
+                0 4px 14px rgba(56, 189, 248, 0.28);
         }
 
-        [data-theme="light"] .theme-toggle-btn i {
-            color: #d97706;
+        /* Bintang mini di dalam tombol (mode dark) */
+        .sky-star {
+            position: absolute;
+            border-radius: 50%;
+            background: #e0f2fe;
+            box-shadow: 0 0 6px #7dd3fc;
+            transition: opacity 0.35s ease, transform 0.35s ease;
+            animation: miniTwinkle 2.4s ease-in-out infinite alternate;
+        }
+        .sky-star-1 { width: 3px; height: 3px; top: 8px; left: 12px; }
+        .sky-star-2 { width: 2.5px; height: 2.5px; top: 20px; left: 20px; animation-delay: 0.6s; }
+        .sky-star-3 { width: 2px; height: 2px; top: 11px; left: 27px; animation-delay: 1.2s; }
+
+        [data-theme="light"] .sky-star {
+            opacity: 0;
+            transform: translateY(-8px) scale(0.3);
         }
 
-        .theme-toggle-btn:hover i {
-            transform: rotate(18deg) scale(1.1);
+        @keyframes miniTwinkle {
+            0%   { opacity: 0.45; transform: scale(0.85); }
+            100% { opacity: 1; transform: scale(1.2); }
+        }
+
+        /* Awan mini di dalam tombol (mode light) */
+        .sky-cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 999px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.35s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .sky-cloud-1 { width: 16px; height: 6px; bottom: 8px; right: 10px; }
+        .sky-cloud-2 { width: 11px; height: 5px; top: 9px; right: 16px; opacity: 0; }
+
+        [data-theme="light"] .sky-cloud-1 { opacity: 0.92; transform: translateY(0); }
+        [data-theme="light"] .sky-cloud-2 { opacity: 0.72; transform: translateY(0); }
+
+        /* Thumb Matahari / Bulan */
+        .sky-thumb {
+            position: absolute;
+            top: 3px;
+            left: 39px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #38bdf8 0%, #1d4ed8 100%);
+            color: #e0f2fe;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+            transition: left 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        background 0.4s ease,
+                        box-shadow 0.4s ease,
+                        transform 0.4s ease;
+        }
+
+        [data-theme="light"] .sky-thumb {
+            left: 3px;
+            background: linear-gradient(135deg, #fde047 0%, #f59e0b 100%);
+            color: #ffffff;
+            box-shadow: 0 0 14px rgba(251, 191, 36, 0.85);
+            transform: rotate(180deg);
+        }
+
+        /* =========================================================
+           CELESTIAL ORB & CIRCULAR VIEW TRANSITION WAVE
+           ========================================================= */
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none;
+            mix-blend-mode: normal;
+        }
+
+        ::view-transition-old(root) {
+            z-index: 1;
+        }
+
+        ::view-transition-new(root) {
+            z-index: 9999;
+        }
+
+        .celestial-stage {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 100000;
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .celestial-stage.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Objek Matahari / Bulan Peluncur */
+        .celestial-orb {
+            position: fixed;
+            width: 96px;
+            height: 96px;
+            margin-left: -48px;
+            margin-top: -48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            will-change: transform, opacity, left, top;
+        }
+
+        .celestial-orb.to-light {
+            background: radial-gradient(circle at 35% 35%, #fef08a 0%, #f59e0b 58%, #ea580c 100%);
+            box-shadow:
+                0 0 40px 14px rgba(251, 191, 36, 0.72),
+                0 0 95px 30px rgba(245, 158, 11, 0.38);
+        }
+
+        .celestial-orb.to-dark {
+            background: radial-gradient(circle at 35% 35%, #bae6fd 0%, #0ea5e9 55%, #1e3a8a 100%);
+            box-shadow:
+                0 0 40px 14px rgba(56, 189, 248, 0.75),
+                0 0 95px 30px rgba(37, 99, 235, 0.45);
+        }
+
+        .celestial-orb svg {
+            width: 56px;
+            height: 56px;
+            animation: orbSpin 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes orbSpin {
+            0%   { transform: rotate(-90deg) scale(0.5); }
+            60%  { transform: rotate(25deg) scale(1.12); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+        /* Cincin Energi Mengembang dari Objek */
+        .celestial-ring {
+            position: fixed;
+            width: 110px;
+            height: 110px;
+            margin-left: -55px;
+            margin-top: -55px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            opacity: 0;
+            will-change: transform, opacity;
+        }
+
+        .celestial-ring.to-light {
+            border-color: rgba(251, 191, 36, 0.85);
+            box-shadow: 0 0 32px rgba(251, 191, 36, 0.55), inset 0 0 24px rgba(254, 240, 138, 0.4);
+        }
+
+        .celestial-ring.to-dark {
+            border-color: rgba(56, 189, 248, 0.85);
+            box-shadow: 0 0 32px rgba(56, 189, 248, 0.6), inset 0 0 24px rgba(125, 211, 252, 0.4);
+        }
+
+        /* Percikan Energi / Bintang dari Objek */
+        .celestial-spark {
+            position: fixed;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            pointer-events: none;
+            will-change: transform, opacity;
+        }
+
+        /* Fallback Wave untuk browser tanpa View Transitions API */
+        .celestial-fallback-wave {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            margin-left: -20px;
+            margin-top: -20px;
+            border-radius: 50%;
+            pointer-events: none;
+            will-change: transform, opacity;
         }
 
         .nav-icon-btn {
@@ -677,9 +853,12 @@
             .jra-bg-icon,
             .jra-panel,
             .stat-card,
-            .theme-toggle-btn,
-            .theme-toggle-btn i {
-                transition: none;
+            .theme-sky-switch,
+            .sky-thumb,
+            .sky-star,
+            .sky-cloud {
+                transition: none !important;
+                animation: none !important;
             }
         }
 
@@ -741,10 +920,16 @@
             </div>
 
             <div class="d-flex align-items-center gap-2 gap-md-3">
-                <!-- Dark / Light Mode Toggle -->
-                <button type="button" class="theme-toggle-btn" id="themeToggleBtn" title="Ganti Mode Gelap / Terang" aria-label="Ganti tema gelap atau terang">
-                    <i class="bi bi-moon-stars-fill" id="themeToggleIcon"></i>
-                    <span class="theme-toggle-label" id="themeToggleText">Dark</span>
+                <!-- Interactive Celestial Sky Switch (Dark / Light Mode) -->
+                <button type="button" class="theme-sky-switch" id="themeToggleBtn" title="Ganti Mode Gelap / Terang" aria-label="Ganti tema gelap atau terang">
+                    <span class="sky-star sky-star-1" aria-hidden="true"></span>
+                    <span class="sky-star sky-star-2" aria-hidden="true"></span>
+                    <span class="sky-star sky-star-3" aria-hidden="true"></span>
+                    <span class="sky-cloud sky-cloud-1" aria-hidden="true"></span>
+                    <span class="sky-cloud sky-cloud-2" aria-hidden="true"></span>
+                    <span class="sky-thumb" aria-hidden="true">
+                        <i class="bi bi-moon-stars-fill" id="themeToggleIcon"></i>
+                    </span>
                 </button>
 
                 <!-- Notifikasi Dropdown -->
@@ -843,6 +1028,9 @@
         </footer>
     </div>
 
+    <!-- Celestial Theme Transition Stage (Matahari / Bulan Penggerak Perubahan Tema) -->
+    <div id="celestialStage" class="celestial-stage" aria-hidden="true"></div>
+
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 
@@ -852,35 +1040,220 @@
             document.getElementById('sidebar').classList.toggle('show');
         });
 
-        // Theme Manager (Dark Futuristic <-> Light Clean)
+        // Theme Manager dengan Objek Matahari / Bulan & Gelombang Transisi
         (function() {
             const btn = document.getElementById('themeToggleBtn');
             const icon = document.getElementById('themeToggleIcon');
-            const text = document.getElementById('themeToggleText');
+            const stage = document.getElementById('celestialStage');
+            const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let isTransitioning = false;
 
-            function syncThemeUI(theme) {
+            const SUN_SVG = `
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="13" fill="#fffbeb"/>
+                    <g stroke="#fffbeb" stroke-width="3.2" stroke-linecap="round">
+                        <line x1="32" y1="6" x2="32" y2="13"/>
+                        <line x1="32" y1="51" x2="32" y2="58"/>
+                        <line x1="6" y1="32" x2="13" y2="32"/>
+                        <line x1="51" y1="32" x2="58" y2="32"/>
+                        <line x1="13.6" y1="13.6" x2="18.6" y2="18.6"/>
+                        <line x1="45.4" y1="45.4" x2="50.4" y2="50.4"/>
+                        <line x1="50.4" y1="13.6" x2="45.4" y2="18.6"/>
+                        <line x1="18.6" y1="45.4" x2="13.6" y2="50.4"/>
+                    </g>
+                </svg>`;
+
+            const MOON_SVG = `
+                <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M42.5 39.2A17 17 0 0 1 24.8 17.5a17.5 17.5 0 1 0 21.7 21.7 16.8 16.8 0 0 1-4 0Z" fill="#f0f9ff"/>
+                    <circle cx="44" cy="18" r="2.6" fill="#e0f2fe"/>
+                    <circle cx="51" cy="27" r="1.8" fill="#bae6fd"/>
+                    <circle cx="36" cy="12" r="1.5" fill="#bae6fd"/>
+                </svg>`;
+
+            function applyTheme(theme) {
                 document.documentElement.setAttribute('data-theme', theme);
                 document.documentElement.setAttribute('data-bs-theme', theme);
-                if (icon && text) {
-                    if (theme === 'dark') {
-                        icon.className = 'bi bi-moon-stars-fill';
-                        text.textContent = 'Dark';
-                    } else {
-                        icon.className = 'bi bi-sun-fill';
-                        text.textContent = 'Light';
-                    }
+                localStorage.setItem('arsiparis_theme', theme);
+                if (icon) {
+                    icon.className = theme === 'dark' ? 'bi bi-moon-stars-fill' : 'bi bi-sun-fill';
+                }
+                if (btn) {
+                    btn.title = theme === 'dark' ? 'Beralih ke Mode Terang' : 'Beralih ke Mode Gelap';
                 }
                 window.dispatchEvent(new CustomEvent('arsiparis-theme-change', { detail: { theme } }));
             }
 
-            const current = document.documentElement.getAttribute('data-theme') || 'dark';
-            syncThemeUI(current);
+            function spawnSparks(cx, cy, toLight) {
+                const count = 12;
+                for (let i = 0; i < count; i++) {
+                    const spark = document.createElement('div');
+                    spark.className = 'celestial-spark';
+                    spark.style.left = cx + 'px';
+                    spark.style.top = cy + 'px';
+                    spark.style.background = toLight
+                        ? (i % 2 === 0 ? '#fef08a' : '#f59e0b')
+                        : (i % 2 === 0 ? '#e0f2fe' : '#38bdf8');
+                    spark.style.boxShadow = toLight
+                        ? '0 0 10px rgba(251, 191, 36, 0.9)'
+                        : '0 0 10px rgba(56, 189, 248, 0.95)';
+                    stage.appendChild(spark);
+
+                    const angle = (Math.PI * 2 * i) / count + (Math.random() * 0.35 - 0.175);
+                    const dist = 75 + Math.random() * 95;
+                    const dx = Math.cos(angle) * dist;
+                    const dy = Math.sin(angle) * dist;
+
+                    spark.animate([
+                        { transform: 'translate(-50%, -50%) scale(1.2)', opacity: 1 },
+                        { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0)`, opacity: 0 }
+                    ], {
+                        duration: 520 + Math.random() * 200,
+                        easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                        fill: 'forwards'
+                    });
+                }
+            }
+
+            function runCelestialTransition(nextTheme, originX, originY) {
+                if (isTransitioning) return;
+                if (prefersReducedMotion || !stage) {
+                    applyTheme(nextTheme);
+                    return;
+                }
+
+                isTransitioning = true;
+                const toLight = nextTheme === 'light';
+                const modeClass = toLight ? 'to-light' : 'to-dark';
+                const targetX = window.innerWidth * 0.5;
+                const targetY = window.innerHeight * 0.42;
+
+                stage.innerHTML = '';
+                stage.classList.add('active');
+
+                // 1. Objek Matahari / Bulan meluncur melengkung dari tombol ke titik pemicu
+                const orb = document.createElement('div');
+                orb.className = `celestial-orb ${modeClass}`;
+                orb.innerHTML = toLight ? SUN_SVG : MOON_SVG;
+                orb.style.left = originX + 'px';
+                orb.style.top = originY + 'px';
+                stage.appendChild(orb);
+
+                const midX = (originX + targetX) * 0.5 + (toLight ? -60 : 60);
+                const midY = Math.min(originY, targetY) - 65;
+
+                const orbFlight = orb.animate([
+                    { left: originX + 'px', top: originY + 'px', transform: 'scale(0.28)', opacity: 0.75 },
+                    { left: midX + 'px', top: midY + 'px', transform: 'scale(0.88)', opacity: 1, offset: 0.55 },
+                    { left: targetX + 'px', top: targetY + 'px', transform: 'scale(1.18)', opacity: 1 }
+                ], {
+                    duration: 340,
+                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                    fill: 'forwards'
+                });
+
+                orbFlight.onfinish = function() {
+                    // 2. Saat objek tiba, lepaskan cincin energi + percikan + gelombang perubahan tema!
+                    const ring = document.createElement('div');
+                    ring.className = `celestial-ring ${modeClass}`;
+                    ring.style.left = targetX + 'px';
+                    ring.style.top = targetY + 'px';
+                    stage.appendChild(ring);
+
+                    ring.animate([
+                        { transform: 'scale(0.6)', opacity: 0.95 },
+                        { transform: 'scale(11)', opacity: 0 }
+                    ], {
+                        duration: 620,
+                        easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
+                        fill: 'forwards'
+                    });
+
+                    spawnSparks(targetX, targetY, toLight);
+
+                    orb.animate([
+                        { transform: 'scale(1.18)', opacity: 1 },
+                        { transform: 'scale(2.1)', opacity: 0 }
+                    ], {
+                        duration: 340,
+                        easing: 'ease-out',
+                        fill: 'forwards'
+                    });
+
+                    const maxRadius = Math.hypot(
+                        Math.max(targetX, window.innerWidth - targetX),
+                        Math.max(targetY, window.innerHeight - targetY)
+                    );
+
+                    // 3. Sapukan tema baru secara melingkar dari pusat objek (View Transitions API)
+                    if (typeof document.startViewTransition === 'function') {
+                        const vt = document.startViewTransition(() => {
+                            applyTheme(nextTheme);
+                        });
+
+                        vt.ready.then(() => {
+                            document.documentElement.animate(
+                                {
+                                    clipPath: [
+                                        `circle(0px at ${targetX}px ${targetY}px)`,
+                                        `circle(${maxRadius}px at ${targetX}px ${targetY}px)`
+                                    ]
+                                },
+                                {
+                                    duration: 640,
+                                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                                    pseudoElement: '::view-transition-new(root)'
+                                }
+                            );
+                        }).catch(() => {});
+
+                        vt.finished.finally(() => {
+                            setTimeout(() => {
+                                stage.classList.remove('active');
+                                stage.innerHTML = '';
+                                isTransitioning = false;
+                            }, 120);
+                        });
+                    } else {
+                        // Fallback halus untuk browser tanpa View Transitions API
+                        const wave = document.createElement('div');
+                        wave.className = 'celestial-fallback-wave';
+                        wave.style.left = targetX + 'px';
+                        wave.style.top = targetY + 'px';
+                        wave.style.background = toLight
+                            ? 'radial-gradient(circle, rgba(254,249,195,0.95) 0%, rgba(244,247,251,0.92) 70%)'
+                            : 'radial-gradient(circle, rgba(14,165,233,0.45) 0%, rgba(3,7,18,0.94) 70%)';
+                        stage.insertBefore(wave, orb);
+
+                        const scaleTarget = (maxRadius * 2) / 40;
+                        wave.animate([
+                            { transform: 'scale(0.5)', opacity: 0.9 },
+                            { transform: `scale(${scaleTarget})`, opacity: 0.95, offset: 0.55 },
+                            { transform: `scale(${scaleTarget})`, opacity: 0 }
+                        ], {
+                            duration: 680,
+                            easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                            fill: 'forwards'
+                        });
+
+                        setTimeout(() => applyTheme(nextTheme), 240);
+                        setTimeout(() => {
+                            stage.classList.remove('active');
+                            stage.innerHTML = '';
+                            isTransitioning = false;
+                        }, 700);
+                    }
+                };
+            }
+
+            // Sinkronkan state awal
+            applyTheme(document.documentElement.getAttribute('data-theme') || 'dark');
 
             btn?.addEventListener('click', function() {
                 const active = document.documentElement.getAttribute('data-theme') || 'dark';
                 const next = active === 'dark' ? 'light' : 'dark';
-                localStorage.setItem('arsiparis_theme', next);
-                syncThemeUI(next);
+                const rect = btn.getBoundingClientRect();
+                runCelestialTransition(next, rect.left + rect.width / 2, rect.top + rect.height / 2);
             });
         })();
 
